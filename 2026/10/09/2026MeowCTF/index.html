@@ -1,0 +1,1214 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fufu.png">
+  <link rel="icon" href="/img/fufu.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Meiyouqian">
+  <meta name="keywords" content="CTF,电子取证,Web安全,Pwn,Reverse,Writeup,Hexo">
+  
+    <meta name="description" content="Misc隐藏的属性    题目说的很明确了是隐藏的属性，所以我们下载后右键打开属性查看详细信息即可看见flag flag{Welcome_to_Meow!} 网线的秘密  根据题目意思，大致是有一个图片在数据包里 不难想到需要导出   直接导出对象即可   发现了秘密图片   打开即可看见本题flag meow{exp0rt_0bj3ct_i5_u53fu1} 神奇的编码  编码题   做的多">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026MeowCTF">
+<meta property="og:url" content="https://mei-you-qian.github.io/2026/10/09/2026MeowCTF/index.html">
+<meta property="og:site_name" content="玫幽倩的小博客">
+<meta property="og:description" content="Misc隐藏的属性    题目说的很明确了是隐藏的属性，所以我们下载后右键打开属性查看详细信息即可看见flag flag{Welcome_to_Meow!} 网线的秘密  根据题目意思，大致是有一个图片在数据包里 不难想到需要导出   直接导出对象即可   发现了秘密图片   打开即可看见本题flag meow{exp0rt_0bj3ct_i5_u53fu1} 神奇的编码  编码题   做的多">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971153449-a9dc80be-6181-41e9-8cd3-48a98c9559cd.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971231881-b45c907a-b441-4a58-bfaf-11898e7724f8.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971262020-4d91ca7c-f41f-4e21-bcec-14a53c4fc663.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971350498-73e3a6db-071f-4070-b083-596ee3d5764c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971430837-feaeef3b-cecc-442c-ade9-ac009259bb8a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971442783-18887409-b75d-4bad-8016-3ac502b8e072.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971460957-401db3a9-03a0-4d7b-b392-e6214e2d460e.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971507028-00d20c27-1ddc-44c4-9a72-c089a4094632.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971577009-e7185f15-e5ee-476b-9d39-d58bf439baf1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971669129-718096e9-d003-4335-b2fc-4670fb65c51c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971721446-396a05cc-9297-48db-87a3-1c69db8973af.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971844021-7e511c5d-ee9a-421a-be9e-f46fab516d8e.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971954734-cdb8bc49-39c9-427a-bdd8-a6de04075232.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972541496-13fea7c5-a782-4d9b-9bb3-2679e3d21d3c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972572940-68844832-5919-48c4-8c79-060c91a76e38.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972599739-0add45b1-b2a6-427a-8e0c-0f1e010ed671.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972623543-6814243f-9d6c-4125-88a8-fe12d14d0ffa.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971822927-1781b0aa-1c9a-4353-adf6-09694e4f9482.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791531791284-5a0a3c0b-291d-447b-8897-68d2e98596fd.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791531846687-7886a8df-e7f4-4ca9-9c19-2b56abe99b0c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791531905542-d6d5acc5-88ea-450b-a3b3-caf22c81185d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791531917188-c0f9ff62-1469-4932-a6e8-45f25aad70a6.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791531928901-938abcb7-45fd-4f05-99db-db3f172784aa.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791531928787-b2506ab1-023b-4e4d-985b-3eb815b3615b.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791532783307-7264634a-150c-41b2-b4d2-00f5f88a68e5.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791533349544-d003b9a3-0abc-41e7-be9b-81963e132d28.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972189181-890b9516-61f2-497c-bc10-5ac057eb2d68.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972756604-c5825c5c-a189-4e29-b6e8-8270b7e0eed1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789973016443-a2f8bca8-b701-4ef5-ab34-22abea70f79a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791533844681-8b1aca40-f9b8-477d-bd2a-1d01363b70e9.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972793598-3deaa1b6-1ba5-48e6-b213-2c62a550a8a4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972836071-cefab529-1949-44e2-95f3-7e0a9a6d9c1a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972897028-39c0582a-df20-4c19-8b20-e5501326997a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789972912476-a81c0fd1-7d5c-44b0-b3db-784fbed5ab78.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789973047952-633ef0fc-de41-4cf4-b0e0-c63d9b724b96.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789973285213-d5d67372-bb38-4c43-b213-30dc8998c712.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789973712206-27c9b46d-0e4e-4008-afd1-40cea94858f2.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789973143142-daf18d6e-3568-4773-a220-f8837cde6429.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789975109154-0d6e7ff2-f6b5-43f5-94a0-26c66b97fa33.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789975218099-884ee72d-6364-4c92-8c25-5beed4807090.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790059128182-d4a76fda-dd36-48ef-8afb-e45370ae34f1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790059466554-e4fce034-5118-4ecb-b9a3-0736fed4c4e1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790059479305-3876ece3-fc7e-4d11-bac0-82a81d93b5e5.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790059853187-b3d75c4e-8511-4dcb-bbcb-ad267cc6a5b7.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790059602307-4819e619-3429-4f3f-86dc-858f39a8a50a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061500893-0be23b81-9d41-4e68-a121-afc9a053badc.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061492877-b0cede52-94c8-4b49-abc3-bacf753f9c9a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061530338-3103ed9d-295c-4c79-8e2d-bcbafc41a26c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061654388-5ef622d0-91d4-4ce2-8071-abc3f87a5f70.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061682928-8b2309a0-7811-47f1-a0f5-b8aa378aaf1d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061712176-72752fc7-c8cd-47c1-91c3-69811ffc299a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061758452-0ae8a2b8-1e16-447f-adee-21f2b6d82772.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061770459-1500a840-54cc-4e44-9437-db42295f4fae.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061942139-86a0f4ad-f538-46ee-b36a-39174df3e91c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061844795-3629b729-8a3c-4bfe-9f4a-e54ed5a6a078.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534386333-deb56ae2-a390-483c-89b4-ca313d65fc5b.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790143900621-0a0730b0-2a40-45d6-85c6-5a6a86cbd4b4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790143924762-1e61bd81-b009-492b-ac83-fc7dded1dbf0.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790143984150-c7a74e15-2be5-4f6f-8f76-9c833ef3c9a9.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790062041856-4caef0c2-6667-437d-8fb5-5cef428366e4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790062237281-a7833805-02f6-49da-b3c8-17953583dc70.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790062781335-fe8bb201-7f30-4206-8d9f-d8ee9bb165d2.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790143972714-3fa97f1d-58f5-4629-9163-c1c22dac7ed4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534609402-6188eb56-ea97-4d3b-ad6d-9923a2941087.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790061573342-5ea3e788-8c4f-4090-8c1b-c945c519a747.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790229753253-483626fa-0542-4ca8-8b11-4c7b1269ca69.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534700903-b1d8b3f5-cdbe-43b8-976f-e302e8a84c10.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534700925-8c89ab17-f426-4ed3-9f18-ed0606d1ef68.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534701056-49efd8fe-14dd-46a5-9e11-a0ad07d7ceee.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534700816-73b7f11a-b995-4060-8cab-349a85ad562f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534701796-d5af7a82-29b4-412f-be9b-38098e7d57a5.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534702142-9ae2b1fc-6a1b-43f0-9ed8-bf16e56e89da.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534701855-d3b36066-1ea8-44b7-afdf-58a132fecb90.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534702087-a50ec30d-48c7-4997-8851-0e62439f4e3f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534702136-16dbf037-64c3-43cb-8bbf-ceaeb8a406a1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534702651-aa1f6745-4743-48f4-ac3c-1e5cef904f96.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534702896-4fce090c-86dc-400d-9663-06010893f58f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534703009-d411e101-55ca-46e8-a6c8-37ea22751031.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791534703065-f81df104-ed88-4df1-91a3-b80ac9d29772.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790229753253-483626fa-0542-4ca8-8b11-4c7b1269ca69.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790229838799-f716445a-9b67-4d4b-878c-9f506684d70f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790230368095-003f51ac-dae3-48a6-94db-be625b4547ca.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790229744707-c58e882f-26a3-4593-bfd9-6c3b4706b545.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1790229601673-423c2b75-57a6-4af0-8d3b-7139270b780d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175022-d8a922a1-fb3d-4acc-b2f9-4030a8372329.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175167-00ece5ad-55ed-4cf6-acc1-ff239be520a2.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175101-b3b799e7-173b-49ce-ba69-e043097a9885.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175004-b3cfdf55-299b-4aa0-b06d-39f38aade8aa.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175143-82747285-1331-494c-993a-4187a9ccf023.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175713-e3126fe6-d5d8-48da-8d3e-4b847b17df6e.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175963-9734b472-cd94-4232-9c67-e5e8d70b6991.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535175896-6d344c67-5154-4866-98dd-b26f07120aca.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535176152-2932fd78-c5b6-4e91-b2cb-3186be05c95a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535176269-a0809ea7-dcbc-4ff5-90a4-d24004a2aa1c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535176414-d1484110-d7d4-4245-9e31-82b287944fe0.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2026MeowCTF/1791535176546-736dca5d-8877-4e6a-b0a4-c95b5ead8f93.png">
+<meta property="article:published_time" content="2026-10-08T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-19T01:41:38.186Z">
+<meta property="article:author" content="Meiyouqian">
+<meta property="article:tag" content="CTF">
+<meta property="article:tag" content="Misc">
+<meta property="article:tag" content="新生赛">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mei-you-qian.github.io/2026MeowCTF/1789971153449-a9dc80be-6181-41e9-8cd3-48a98c9559cd.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>2026MeowCTF - 玫幽倩的小博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-screen-webfont/1.7.0/style.min.css">
+<link rel="stylesheet" href="/css/scrollAnimation.css">
+<link rel="stylesheet" href="/css/mk.css">
+<link rel="stylesheet" href="/css/selection.css">
+<link rel="stylesheet" href="/css/glassBg.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"mei-you-qian.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.0"></head>
+
+
+<body><!-- hexo injector body_begin start --><div id="web_bg"></div><!-- hexo injector body_begin end -->
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>玫幽倩</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>友链</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/beijing.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="2026MeowCTF"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-10-09 00:00" pubdate>
+          2026年10月9日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          36 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">2026MeowCTF</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971153449-a9dc80be-6181-41e9-8cd3-48a98c9559cd.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="Misc"><a href="#Misc" class="headerlink" title="Misc"></a>Misc</h2><h3 id="隐藏的属性"><a href="#隐藏的属性" class="headerlink" title="隐藏的属性"></a>隐藏的属性</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971231881-b45c907a-b441-4a58-bfaf-11898e7724f8.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971262020-4d91ca7c-f41f-4e21-bcec-14a53c4fc663.png" srcset="/img/loading.gif" lazyload></p>
+<p>题目说的很明确了是隐藏的属性，所以我们下载后右键打开属性查看详细信息即可看见flag</p>
+<p>flag{Welcome_to_Meow!}</p>
+<h3 id="网线的秘密"><a href="#网线的秘密" class="headerlink" title="网线的秘密"></a>网线的秘密</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971350498-73e3a6db-071f-4070-b083-596ee3d5764c.png" srcset="/img/loading.gif" lazyload></p>
+<p>根据题目意思，大致是有一个图片在数据包里</p>
+<p>不难想到需要导出</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971430837-feaeef3b-cecc-442c-ade9-ac009259bb8a.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接导出对象即可</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971442783-18887409-b75d-4bad-8016-3ac502b8e072.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现了秘密图片</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971460957-401db3a9-03a0-4d7b-b392-e6214e2d460e.png" srcset="/img/loading.gif" lazyload></p>
+<p>打开即可看见本题flag</p>
+<p>meow{exp0rt_0bj3ct_i5_u53fu1}</p>
+<h3 id="神奇的编码"><a href="#神奇的编码" class="headerlink" title="神奇的编码"></a>神奇的编码</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971507028-00d20c27-1ddc-44c4-9a72-c089a4094632.png" srcset="/img/loading.gif" lazyload></p>
+<p>编码题</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971577009-e7185f15-e5ee-476b-9d39-d58bf439baf1.png" srcset="/img/loading.gif" lazyload></p>
+<p>做的多了应该很显眼</p>
+<p>这个是Base64的倒置版本，我们在Base64的编码的时候当原始数据不是3的倍数的时候，最后一组会用&#x3D;来进行填充，所以&#x3D;应该出现在末尾</p>
+<p>这边明显是倒置的</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971669129-718096e9-d003-4335-b2fc-4670fb65c51c.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接倒置然后Base64解码即可</p>
+<h3 id="画画家的礼物"><a href="#画画家的礼物" class="headerlink" title="画画家的礼物"></a>画画家的礼物</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971721446-396a05cc-9297-48db-87a3-1c69db8973af.png" srcset="/img/loading.gif" lazyload></p>
+<p>给了一个zip</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971844021-7e511c5d-ee9a-421a-be9e-f46fab516d8e.png" srcset="/img/loading.gif" lazyload></p>
+<p>打开来发现是一个svg文件和一个flag文件</p>
+<p>发现压缩方法是Store、加密方法是ZipCrypto</p>
+<p>所以怀疑是明文爆破</p>
+<p>我们知道，明文爆破至少要满足以下条件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plain">1，压缩方法是Store/Defalte、加密方法必须是ZipCrypto<br>2，若压缩方法是Store，则至少已知明文的12个字节及偏移，其中至少8字节需要连续<br></code></pre></td></tr></table></figure>
+
+<p>恰好svg的文件头一般以&lt;svg version&#x3D;”开头，远不止8位</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971954734-cdb8bc49-39c9-427a-bdd8-a6de04075232.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们新建一个这样子的文件，然后直接bkcrack进行爆破即可</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">bkcrack.exe -C gift.zip -c &quot;MeowCTF.svg&quot; -p 1.svg<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972541496-13fea7c5-a782-4d9b-9bb3-2679e3d21d3c.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到解密所需的key，直接解密即可4648946d edd29655 5434c1f6</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">bkcrack.exe -C gift.zip -k 41bc82d1 3d7ec1b8 22ea8d20 -D 1.zip<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972572940-68844832-5919-48c4-8c79-060c91a76e38.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972599739-0add45b1-b2a6-427a-8e0c-0f1e010ed671.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到flag文件发现是个png</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972623543-6814243f-9d6c-4125-88a8-fe12d14d0ffa.png" srcset="/img/loading.gif" lazyload></p>
+<p>改后缀即可得到本题flag</p>
+<p>meow{C0ngr@ts_On_mas7ering_known-p1aintext_@ttack}</p>
+<h3 id="加密？？？"><a href="#加密？？？" class="headerlink" title="加密？？？"></a>加密？？？</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789971822927-1781b0aa-1c9a-4353-adf6-09694e4f9482.png" srcset="/img/loading.gif" lazyload></p>
+<p>看着像伪加密的题目</p>
+<p>那在做之前还是先要知道zip伪加密到底是什么</p>
+<p>本质上这就是一个没有加密的zip，但是你用来打开它的压缩软件告诉你它“加密了，需要密码”</p>
+<p>什么原因导致的呢，就要从加密软件是如何判断一个zip是否加密开始讲起：</p>
+<p>一个zip的文件结构通常由三部分组成，即：压缩源文件数据区、压缩源文件目录区、压缩源文件目录结束标志</p>
+<p>以此题为例：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791531791284-5a0a3c0b-291d-447b-8897-68d2e98596fd.png" srcset="/img/loading.gif" lazyload></p>
+<p>在010editor中运行zip模板，灰色部分为压缩源文件数据区，粉色部分为压缩源文件目录区，黄色部分为压缩源文件目录结束标志</p>
+<p>详细结构如下</p>
+<p><strong>压缩源文件数据区：</strong></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791531846687-7886a8df-e7f4-4ca9-9c19-2b56abe99b0c.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>压缩源文件目录区：</strong></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791531905542-d6d5acc5-88ea-450b-a3b3-caf22c81185d.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>压缩源文件目录结束标志：</strong></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791531917188-c0f9ff62-1469-4932-a6e8-45f25aad70a6.png" srcset="/img/loading.gif" lazyload></p>
+<p>那在一个正常、健康的ZIP文件中，对于同一个文件条目，其压缩源文件数据区和压缩源文件目录区中的“全局方式位标记”（即加密标志, 其中位于数据区的叫做frFlags, 位于目录区的叫做deFlags）必须完全一致。</p>
+<p>而解压软件处理ZIP文件通常分两步：</p>
+<ul>
+<li>步骤一：列出文件列表</li>
+</ul>
+<p>软件首先读取ZIP文件末尾的中央目录（目录区），这里包含了所有文件的索引信息（文件名、加密标志等），软件根据这里的信息向用户展示文件列表，并决定是否给加密文件打上“*”(加密)的图标。</p>
+<ul>
+<li>步骤二：解压具体文件</li>
+</ul>
+<p>当用户选择解压一个文件时，软件根据中央目录记录的指针，找到文件对应的本地文件头（数据区），软件依据数据区中的标志位来执行实际的解压操作。</p>
+<p>如果一个未加密的zip，但是目录区的deFlags被修改，由于压缩软件是首先读取这里然后给我们展示是否加密的，只要这里的deFlags被改为加密，在正常打开压缩包时，就会显示这个文件是加密的</p>
+<p>本题目就是如此：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791531928901-938abcb7-45fd-4f05-99db-db3f172784aa.png" srcset="/img/loading.gif" lazyload></p>
+<p>而通过看数据区，我们知道zip本身其实没有加密，因此接下来只需要将目录区的deFlags其改回来即可：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791531928787-b2506ab1-023b-4e4d-985b-3eb815b3615b.png" srcset="/img/loading.gif" lazyload></p>
+<p>再打开zip就发现已经没有加密了</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791532783307-7264634a-150c-41b2-b4d2-00f5f88a68e5.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接解密提取即可</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791533349544-d003b9a3-0abc-41e7-be9b-81963e132d28.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到flag：meow{z1p_i5_n0t_r3a11y_3ncrypt3d}</p>
+<h3 id="低级的音频"><a href="#低级的音频" class="headerlink" title="低级的音频"></a>低级的音频</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972189181-890b9516-61f2-497c-bc10-5ac057eb2d68.png" srcset="/img/loading.gif" lazyload></p>
+<p>明显是音频隐写题目</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972756604-c5825c5c-a189-4e29-b6e8-8270b7e0eed1.png" srcset="/img/loading.gif" lazyload></p>
+<p>看着像摩斯密码</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789973016443-a2f8bca8-b701-4ef5-ab34-22abea70f79a.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到HELLOCTF（这边用的在线工具，其实这种直接听然后cyberchef也行</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791533844681-8b1aca40-f9b8-477d-bd2a-1d01363b70e9.png" srcset="/img/loading.gif" lazyload></p>
+<p>meow{HELLOCTF}</p>
+<h3 id="zip-zip-…"><a href="#zip-zip-…" class="headerlink" title="zip(zip(…))"></a>zip(zip(…))</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972793598-3deaa1b6-1ba5-48e6-b213-2c62a550a8a4.png" srcset="/img/loading.gif" lazyload></p>
+<p>提示看着像爆破，我们看看题目</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972836071-cefab529-1949-44e2-95f3-7e0a9a6d9c1a.png" srcset="/img/loading.gif" lazyload></p>
+<p>嗯就是爆破，掩码爆破，前边都一样后边四位掩码一下</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972897028-39c0582a-df20-4c19-8b20-e5501326997a.png" srcset="/img/loading.gif" lazyload></p>
+<p>利用工具直接设置即可</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789972912476-a81c0fd1-7d5c-44b0-b3db-784fbed5ab78.png" srcset="/img/loading.gif" lazyload></p>
+<p>很快就能恢复，密码是ugsknuw6ukf09nwz</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789973047952-633ef0fc-de41-4cf4-b0e0-c63d9b724b96.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789973285213-d5d67372-bb38-4c43-b213-30dc8998c712.png" srcset="/img/loading.gif" lazyload></p>
+<p>解开来还有下一关，看名字可能还有30层，不能手工了，我们需要编写脚本</p>
+<p>注意这边因为是疯狂掩码爆破，最好是多核并行，否则会很慢</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs plain">import zipfile,itertools,string,sys<br>from multiprocessing import Pool<br><br>C=string.ascii_lowercase+string.digits<br><br>def crack(a):<br>    path,name,pre,c=a<br>    with zipfile.ZipFile(path) as z:<br>        for x in itertools.product(C,repeat=3):<br>            pwd=(pre+c+&#x27;&#x27;.join(x)).encode()<br>            try:<br>                z.read(name,pwd=pwd)<br>                return pwd<br>            except (RuntimeError,zipfile.BadZipFile):<br>                pass<br><br>def solve(path):<br>    with zipfile.ZipFile(path) as z:<br>        name=z.namelist()[0]<br>        pre=z.comment.decode()[:-4]<br><br>    pwd=None<br>    with Pool() as p:<br>        for r in p.imap_unordered(crack,[(path,name,pre,c) for c in C]):<br>            if r:<br>                pwd=r<br>                p.terminate()<br>                break<br><br>    with zipfile.ZipFile(path) as z:<br>        open(name,&#x27;wb&#x27;).write(z.read(name,pwd=pwd))<br><br>    print(f&#x27;&#123;path&#125;: &#123;pwd.decode()&#125;&#x27;)<br>    return name<br><br>if __name__==&#x27;__main__&#x27;:<br>    p=sys.argv[1] if len(sys.argv)&gt;1 else &#x27;layer_29.zip&#x27;<br>    while p.endswith(&#x27;.zip&#x27;):<br>        p=solve(p)<br>    print(&#x27;final:&#x27;,p)<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789973712206-27c9b46d-0e4e-4008-afd1-40cea94858f2.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到flag.txt</p>
+<p>meow{Y0u_ar3_g0od_@t_z1p!}</p>
+<h3 id="ezforensics"><a href="#ezforensics" class="headerlink" title="ezforensics"></a>ezforensics</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789973143142-daf18d6e-3568-4773-a220-f8837cde6429.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789975109154-0d6e7ff2-f6b5-43f5-94a0-26c66b97fa33.png" srcset="/img/loading.gif" lazyload></p>
+<p>看见mem基本确定考的是内存取证</p>
+<p>本题出题人的预期是考<font style="color:rgb(31,35,41);">notepad.exe进程的文本提取</font></p>
+<p><font style="color:rgb(31,35,41);">但问题是notepad.exe的内容会直接存入进程堆里的明文缓冲区</font></p>
+<p><font style="color:rgb(31,35,41);">导致我们dump下来的mem文件里边是可以直接搜索字符串搜到的，无需解密或还原结构</font></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1789975218099-884ee72d-6364-4c92-8c25-5beed4807090.png" srcset="/img/loading.gif" lazyload></p>
+<p>所以直接搜就行，不用lovelymem，直接Winhex搜也一样</p>
+<p>flag{MeowMeowMeow}</p>
+<h3 id="谁偷了我的旗"><a href="#谁偷了我的旗" class="headerlink" title="谁偷了我的旗"></a>谁偷了我的旗</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790059128182-d4a76fda-dd36-48ef-8afb-e45370ae34f1.png" srcset="/img/loading.gif" lazyload></p>
+<p>感觉就是到处找东西（，主要是这些密文都是Base64密文，很好找</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790059466554-e4fce034-5118-4ecb-b9a3-0736fed4c4e1.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790059479305-3876ece3-fc7e-4d11-bac0-82a81d93b5e5.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790059853187-b3d75c4e-8511-4dcb-bbcb-ad267cc6a5b7.png" srcset="/img/loading.gif" lazyload></p>
+<p>找到这三处之后我们手动Base64解码一下，然后放到解密器，试试看顺序就可以了</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790059602307-4819e619-3429-4f3f-86dc-858f39a8a50a.png" srcset="/img/loading.gif" lazyload></p>
+<p>meow{w31c0me_t0_th3_c4t_f0r3ns1c}得到最后的flag</p>
+<h3 id="Gaming-Time！"><a href="#Gaming-Time！" class="headerlink" title="Gaming Time！"></a>Gaming Time！</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061500893-0be23b81-9d41-4e68-a121-afc9a053badc.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接下载发现是一个html文件</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061492877-b0cede52-94c8-4b49-abc3-bacf753f9c9a.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061530338-3103ed9d-295c-4c79-8e2d-bcbafc41a26c.png" srcset="/img/loading.gif" lazyload></p>
+<p>打开源代码发现直接存在flag</p>
+<p>Meow{You_are_good_at_gaming!}</p>
+<h3 id="图片隐写：启示"><a href="#图片隐写：启示" class="headerlink" title="图片隐写：启示"></a>图片隐写：启示</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061654388-5ef622d0-91d4-4ce2-8071-abc3f87a5f70.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061682928-8b2309a0-7811-47f1-a0f5-b8aa378aaf1d.png" srcset="/img/loading.gif" lazyload></p>
+<p>简而言之，flag分了七块，除了第七个都给了提示</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061712176-72752fc7-c8cd-47c1-91c3-69811ffc299a.png" srcset="/img/loading.gif" lazyload></p>
+<p>第一个直接看属性即可：flag_part1: bWVvd3tJ</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061758452-0ae8a2b8-1e16-447f-adee-21f2b6d82772.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061770459-1500a840-54cc-4e44-9437-db42295f4fae.png" srcset="/img/loading.gif" lazyload></p>
+<p>第二个发现文件头是jpg的，但是文件尾是png的</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061942139-86a0f4ad-f538-46ee-b36a-39174df3e91c.png" srcset="/img/loading.gif" lazyload></p>
+<p>所以知道这两个中间可能藏东西了，直接搜索jpg文件尾过来看看</p>
+<p>得到第二个flag：</p>
+<p>flag_part2: bUBnZV9Td </p>
+<p>第三个说要拼接，其实我感觉是分离，直接foremost提取后边的png文件</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061844795-3629b729-8a3c-4bfe-9f4a-e54ed5a6a078.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到flag_part3：DNnYW4wZ</p>
+<p>而flag_part4明显就是左边的破损二维码</p>
+<p>这可能是这题最麻烦的一个了，其实直接截图拼图然后补齐定位符也可以，</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534386333-deb56ae2-a390-483c-89b4-ca313d65fc5b.png" srcset="/img/loading.gif" lazyload></p>
+<p>但是我直接截图拼失败了（），可能没对齐</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790143900621-0a0730b0-2a40-45d6-85c6-5a6a86cbd4b4.png" srcset="/img/loading.gif" lazyload></p>
+<p>大不了其实也可以直接手动拼一下</p>
+<p>拼接好之后还需要补齐定位符，不过好在不用试，至少没有把顺序再修修改改</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790143924762-1e61bd81-b009-492b-ac83-fc7dded1dbf0.png" srcset="/img/loading.gif" lazyload></p>
+<p>最后恢复如上</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790143984150-c7a74e15-2be5-4f6f-8f76-9c833ef3c9a9.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到flag_part4</p>
+<p>后边也不难理解，LSB隐写</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790062041856-4caef0c2-6667-437d-8fb5-5cef428366e4.png" srcset="/img/loading.gif" lazyload></p>
+<p>flag_part5: zX3NPX2Z</p>
+<p>既然是part5，也就是说弄丢的是part4</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790062237281-a7833805-02f6-49da-b3c8-17953583dc70.png" srcset="/img/loading.gif" lazyload></p>
+<p>所以说数据块应该对应6，在里边搜索后发现6和7在这里边，看上去就是应该zip格式文件但是foremost分离不太出来，我们手动分离一下</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790062781335-fe8bb201-7f30-4206-8d9f-d8ee9bb165d2.png" srcset="/img/loading.gif" lazyload></p>
+<p>都得到flag_part6：Ac2MxbmE</p>
+<p>最后的flag_part7也很明显就在下边，修复宽高即可</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs plain">import binascii<br>import struct<br><br># 打开图片<br>crcbp = open(&quot;photo.png&quot;, &quot;rb&quot;).read()<br><br># 读取图片中的CRC校验值<br>crc32frombp = int(crcbp[29:33].hex(), 16)<br>print(&quot;图片中的CRC值:&quot;, crc32frombp)<br><br># 枚举所有可能的宽度和高度组合<br>for i in range(1, 4096):  # 宽度1-4095<br>    for j in range(1, 4096):  # 高度1-4095<br>        # 构造IHDR块数据（不包括长度字段）<br>        data = crcbp[12:16] + struct.pack(&#x27;&gt;i&#x27;, i) + struct.pack(&#x27;&gt;i&#x27;, j) + crcbp[24:29]<br>        <br>        # 计算CRC32值<br>        crc32 = binascii.crc32(data) &amp; 0xffffffff<br>        <br>        # 比较CRC值，如果相同则找到正确的图片尺寸<br>        if crc32 == crc32frombp:  # 修复了这里的语法错误<br>            print(&quot;找到正确的图片尺寸:&quot;)<br>            print(&quot;宽度:&quot;, i, &quot;高度:&quot;, j)<br>            print(&#x27;十六进制 - 宽度:&#x27;, hex(i), &#x27;高度:&#x27;, hex(j))<br>            exit(0)<br><br>print(&quot;未找到匹配的图片尺寸&quot;)<br></code></pre></td></tr></table></figure>
+
+<p>我们运行代码CRC爆破，即可得到应该是宽度: 1249 高度: 519</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790143972714-3fa97f1d-58f5-4629-9163-c1c22dac7ed4.png" srcset="/img/loading.gif" lazyload></p>
+<p>恢复即可得到本题最后一个flag片段，合成后整体Base64解码即可得到答案</p>
+<p>bWVvd3tJbUBnZV9TdDNnYW4wZ3JhcGh5XzFzX3NPX2ZAc2MxbmE3aW5nIX0&#x3D;</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534609402-6188eb56-ea97-4d3b-ad6d-9923a2941087.png" srcset="/img/loading.gif" lazyload></p>
+<p>meow{Im@ge_St3gan0graphy_1s_sO_f@sc1na7ing!}</p>
+<h3 id="ez-MCosint"><a href="#ez-MCosint" class="headerlink" title="ez_MCosint"></a>ez_MCosint</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790061573342-5ea3e788-8c4f-4090-8c1b-c945c519a747.png" srcset="/img/loading.gif" lazyload></p>
+<p>还有MC的社工题</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790229753253-483626fa-0542-4ca8-8b11-4c7b1269ca69.png" srcset="/img/loading.gif" lazyload></p>
+<p>我好像非预期了，我们先来看一下mitu的预期解</p>
+<p>mitu：</p>
+<p>题目给了一张游戏截图，需要我们找到这个位置</p>
+<p>根据提示mitu喜欢把书架摆在靠北的位置，可以确定方向：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534700903-b1d8b3f5-cdbe-43b8-976f-e302e8a84c10.png" srcset="/img/loading.gif" lazyload></p>
+<p>而MC游戏中，存在着一种纹理旋转机制：</p>
+<p>我们可以在地上试着放置方块，可以观察到，方块上的贴图纹理不是固定朝向的，而是会有不同的旋转：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534700925-8c89ab17-f426-4ed3-9f18-ed0606d1ef68.png" srcset="/img/loading.gif" lazyload></p>
+<p>并且，在固定的一个坐标上，方块的纹理旋转方式也是固定的！</p>
+<p>这就意味着，一片区域内，一群方块的纹理旋转方式排列也是固定的，因此可以通过方块的纹理旋转方式来反推坐标。</p>
+<p>这里可以使用<a target="_blank" rel="noopener" href="https://coordsfinder.com/%E5%9C%A8%E7%BA%BF%E5%B7%A5%E5%85%B7%E6%9D%A5%E4%BB%8E%E6%B8%B8%E6%88%8F%E6%88%AA%E5%9B%BE%E5%8F%8D%E6%8E%A8%E5%9D%90%E6%A0%87%EF%BC%9A">https://coordsfinder.com/在线工具来从游戏截图反推坐标：</a></p>
+<p>导入图片，根据提示步骤进行：</p>
+<p>第一步是选择一面区域（这里要判断好格数）：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534701056-49efd8fe-14dd-46a5-9e11-a0ad07d7ceee.png" srcset="/img/loading.gif" lazyload></p>
+<p>然后选择面的朝向，图中很明显是朝向上的：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534700816-73b7f11a-b995-4060-8cab-349a85ad562f.png" srcset="/img/loading.gif" lazyload></p>
+<p>第二部是确定方向，根据提示书架位于北边：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534701796-d5af7a82-29b4-412f-be9b-38098e7d57a5.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接设置即可</p>
+<p>接下来是设置每一格的纹理，这里工具可以自动分析，但手动的准确率更高一些：</p>
+<p>选中方块，在右边对比纹理，然后从四种旋转方式中进行选择：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534702142-9ae2b1fc-6a1b-43f0-9ed8-bf16e56e89da.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534701855-d3b36066-1ea8-44b7-afdf-58a132fecb90.png" srcset="/img/loading.gif" lazyload></p>
+<p>如上图一致即为设置成功</p>
+<p>接着设置完所有格子：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534702087-a50ec30d-48c7-4997-8851-0e62439f4e3f.png" srcset="/img/loading.gif" lazyload></p>
+<p>接着在export中设置范围，即<strong>距离原点半径2000格：</strong></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534702136-16dbf037-64c3-43cb-8bbf-ceaeb8a406a1.png" srcset="/img/loading.gif" lazyload></p>
+<p>运行后很快就可以找到具体的坐标：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534702651-aa1f6745-4743-48f4-ac3c-1e5cef904f96.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里的坐标是工具内起始格（标注XY箭头）的坐标：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534702896-4fce090c-86dc-400d-9663-06010893f58f.png" srcset="/img/loading.gif" lazyload></p>
+<p>根据方向延申，可以确定箱子的坐标为 628,-48,479 (箱子要高出一格)</p>
+<p>因此flag为： meow{628,-48,479}</p>
+<p>当然，题中给了mc版本和地图种子，我们可以直接创建世界，传送到工具找到的坐标处也可</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534703009-d411e101-55ca-46e8-a6c8-37ea22751031.png" srcset="/img/loading.gif" lazyload></p>
+<p>然后在对应位置按F3，获取坐标</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791534703065-f81df104-ed88-4df1-91a3-b80ac9d29772.png" srcset="/img/loading.gif" lazyload></p>
+<p>meow{628,-48,479}</p>
+<p>玫幽倩：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790229753253-483626fa-0542-4ca8-8b11-4c7b1269ca69.png" srcset="/img/loading.gif" lazyload></p>
+<p>欸题目只给了一个图片，不过根据这个图片不难想到人工的都是mitu自己摆的</p>
+<p>我们该观察的其实更应该是那些自然景观，比如右上角的</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790229838799-f716445a-9b67-4d4b-878c-9f506684d70f.png" srcset="/img/loading.gif" lazyload></p>
+<p>很有特征嘛</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plain">凝灰岩 凝灰岩       凝灰岩      凝灰岩<br>凝灰岩 深层红石矿石 凝灰岩      凝灰岩<br>空气   凝灰岩      深层红石矿石 凝灰岩<br>空气   空气        深板岩      凝灰岩<br></code></pre></td></tr></table></figure>
+
+<p>直接搜这个特征就好了，我们先根据版本号和种子生成一个世界</p>
+<p>之后直接对这个世界的存档文件，根据这个特征，对半径2000进行检索</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br></pre></td><td class="code"><pre><code class="hljs plain">import os, sys, zlib, gzip, struct, json<br>from concurrent.futures import ProcessPoolExecutor<br>import numpy as np<br><br>REGION_DIR = r&quot;G:\ctf\pregen\server\world\dimensions\minecraft\overworld\region&quot;<br>OUT = r&quot;G:\ctf\pregen\scan_out&quot;<br><br>class P:<br>    __slots__ = (&quot;d&quot;, &quot;i&quot;)<br>    def __init__(self, d): self.d = d; self.i = 0<br>    def u1(self):<br>        v = self.d[self.i]; self.i += 1; return v<br>    def fmt(self, f, n):<br>        v = struct.unpack_from(f, self.d, self.i)[0]; self.i += n; return v<br>    def s(self):<br>        n = struct.unpack_from(&#x27;&gt;H&#x27;, self.d, self.i)[0]; self.i += 2<br>        v = self.d[self.i:self.i+n]; self.i += n<br>        return v.decode(&#x27;utf-8&#x27;, &#x27;replace&#x27;)<br>    def payload(self, t):<br>        if t == 1: return self.fmt(&#x27;&gt;b&#x27;,1)<br>        if t == 2: return self.fmt(&#x27;&gt;h&#x27;,2)<br>        if t == 3: return self.fmt(&#x27;&gt;i&#x27;,4)<br>        if t == 4: return self.fmt(&#x27;&gt;q&#x27;,8)<br>        if t == 5: return self.fmt(&#x27;&gt;f&#x27;,4)<br>        if t == 6: return self.fmt(&#x27;&gt;d&#x27;,8)<br>        if t == 7:<br>            n = self.fmt(&#x27;&gt;i&#x27;,4); v = self.d[self.i:self.i+n]; self.i += n; return v<br>        if t == 8: return self.s()<br>        if t == 9:<br>            it = self.u1(); n = self.fmt(&#x27;&gt;i&#x27;,4)<br>            if it == 0: return []<br>            if it in (1,2,3,4,5,6):<br>                sz = &#123;1:1,2:2,3:4,4:8,5:4,6:8&#125;[it]<br>                fk = &#123;1:&#x27;&gt;i1&#x27;,2:&#x27;&gt;i2&#x27;,3:&#x27;&gt;i4&#x27;,4:&#x27;&gt;i8&#x27;,5:&#x27;&gt;f4&#x27;,6:&#x27;&gt;f8&#x27;&#125;[it]<br>                v = np.frombuffer(self.d, fk, n, self.i); self.i += sz*n<br>                return f&#x27;&lt;prim x&#123;n&#125;&gt;&#x27;<br>            return [self.payload(it) for _ in range(n)]<br>        if t == 10:<br>            d = &#123;&#125;<br>            while True:<br>                tt = self.u1()<br>                if tt == 0: return d<br>                name = self.s()<br>                d[name] = self.payload(tt)<br>        if t == 11:<br>            n = self.fmt(&#x27;&gt;i&#x27;,4); v = np.frombuffer(self.d, &#x27;&gt;i4&#x27;, n, self.i); self.i += 4*n; return v<br>        if t == 12:<br>            n = self.fmt(&#x27;&gt;i&#x27;,4); v = np.frombuffer(self.d, &#x27;&gt;i8&#x27;, n, self.i); self.i += 8*n; return v<br>        raise ValueError(&#x27;bad tag&#x27;)<br><br>AIR_IDS = &#123;&#x27;minecraft:air&#x27;, &#x27;minecraft:cave_air&#x27;, &#x27;minecraft:void_air&#x27;&#125;<br><br>def decode_indices(data, n, palette_len):<br>    bits = max(4, (palette_len - 1).bit_length())<br>    per = 64 // bits<br>    longs = np.frombuffer(data, dtype=np.uint64).byteswap()<br>    idx = np.arange(n)<br>    li = idx // per<br>    sh = (idx % per).astype(np.uint64) * np.uint64(bits)<br>    mask = np.uint64((1 &lt;&lt; bits) - 1)<br>    return ((longs[li] &gt;&gt; sh) &amp; mask).astype(np.uint16)<br><br># pattern template: T=tuff O=deepred A=air D=deepslate .=don&#x27;t care<br># rows = z (row0 north side drawn first), cols = x<br>TEMPLATE = [<br>    list(&quot;TTTT&quot;),<br>    list(&quot;TOT T&quot;.replace(&quot; &quot;, &quot;&quot;)),<br>    list(&quot;ATOT&quot;),<br>    list(&quot;AADT&quot;),<br>]<br>def norm(t):<br>    return [list(row) for row in t]<br>TEMPLATE = [[&quot;T&quot;,&quot;T&quot;,&quot;T&quot;,&quot;T&quot;],[&quot;T&quot;,&quot;O&quot;,&quot;T&quot;,&quot;T&quot;],[&quot;A&quot;,&quot;T&quot;,&quot;O&quot;,&quot;T&quot;],[&quot;A&quot;,&quot;A&quot;,&quot;D&quot;,&quot;T&quot;]]<br><br>def rot90(m):<br>    return [list(row) for row in zip(*m[::-1])]<br>def mirror(m):<br>    return [row[::-1] for row in m]<br><br>variants = []<br>m = TEMPLATE<br>for k in range(4):<br>    variants.append([row[:] for row in m])<br>    variants.append(mirror(m))<br>    m = rot90(m)<br><br>def process_region(path):<br>    out = []<br>    data = open(path, &#x27;rb&#x27;).read()<br>    if len(data) &lt; 8192: return out<br>    for i in range(1024):<br>        b = data[i*4:i*4+4]<br>        off = (b[0] &lt;&lt; 16) | (b[1] &lt;&lt; 8) | b[2]<br>        if off == 0 or b[3] == 0: continue<br>        start = off * 4096<br>        if start + 5 &gt; len(data): continue<br>        ln = struct.unpack_from(&#x27;&gt;I&#x27;, data, start)[0]<br>        if start + 4 + ln &gt; len(data): continue<br>        comp = data[start+4]<br>        raw = data[start+5:start+4+ln]<br>        try:<br>            raw = zlib.decompress(raw) if comp == 2 else (gzip.decompress(raw) if comp == 1 else raw if comp == 3 else None)<br>        except Exception:<br>            continue<br>        if raw is None: continue<br>        try:<br>            p = P(raw); t = p.u1(); p.s(); d = p.payload(t)<br>        except Exception:<br>            continue<br>        if not isinstance(d, dict): continue<br>        if d.get(&#x27;Status&#x27;) not in (&#x27;minecraft:full&#x27;, &#x27;full&#x27;): continue<br>        cx, cz = d.get(&#x27;xPos&#x27;), d.get(&#x27;zPos&#x27;)<br>        if cx is None: continue<br>        for s in d.get(&#x27;sections&#x27;, []):<br>            sy = int(s.get(&#x27;Y&#x27;, -999))<br>            if not (-6 &lt;= sy &lt;= 2): continue<br>            bs = s.get(&#x27;block_states&#x27;)<br>            if bs is None: continue<br>            pal = [e.get(&#x27;Name&#x27;, &#x27;?&#x27;) for e in bs.get(&#x27;palette&#x27;, [])]<br>            has_tuff = any(n.endswith(&#x27;:tuff&#x27;) for n in pal)<br>            has_dro = any(n == &#x27;minecraft:deepslate_redstone_ore&#x27; for n in pal)<br>            if not (has_tuff and has_dro): continue<br>            dt = bs.get(&#x27;data&#x27;)<br>            if dt is None: continue<br>            # class ids: 0 air, 1 tuff, 2 deepslate_redstone_ore, 3 deepslate-ish, 4 other<br>            cls = np.full(len(pal), 4, dtype=np.uint8)<br>            for k, n in enumerate(pal):<br>                if n in AIR_IDS: cls[k] = 0<br>                elif n == &#x27;minecraft:tuff&#x27;: cls[k] = 1<br>                elif n == &#x27;minecraft:deepslate_redstone_ore&#x27;: cls[k] = 2<br>                elif &#x27;deepslate&#x27; in n: cls[k] = 3<br>            ind = decode_indices(dt, 4096, len(pal))<br>            # (y, z, x) after reshape<br>            vol = cls[ind].reshape(16, 16, 16)   # (y, z, x)<br>            for yy in range(16):<br>                sl = vol[yy]   # (z, x)<br>                for vi, tmpl in enumerate(variants):<br>                    # slide 4x4<br>                    for zz in range(13):<br>                        for xx in range(13):<br>                            ok = True<br>                            for dz in range(4):<br>                                for dx in range(4):<br>                                    ch = tmpl[dz][dx]<br>                                    if ch == &#x27;.&#x27;: continue<br>                                    want = &#123;&#x27;T&#x27;:1, &#x27;O&#x27;:2, &#x27;A&#x27;:0, &#x27;D&#x27;:3&#125;[ch]<br>                                    got = int(sl[zz+dz, xx+dx])<br>                                    if want == 3:<br>                                        if got != 3 and got != 4: ok = False; break<br>                                    elif got != want:<br>                                        ok = False; break<br>                                if not ok: break<br>                            if ok:<br>                                wy = sy*16 + yy<br>                                out.append((cx*16+xx, wy, cz*16+zz, vi))<br>    return out<br><br>def main():<br>    files = [os.path.join(REGION_DIR, f) for f in os.listdir(REGION_DIR) if f.endswith(&#x27;.mca&#x27;)]<br>    print(f&quot;[*] &#123;len(files)&#125; region files&quot;, flush=True)<br>    hits = []<br>    with ProcessPoolExecutor(max_workers=12) as ex:<br>        for res in ex.map(process_region, files, chunksize=1):<br>            hits.extend(res)<br>    print(f&quot;[*] pattern hits: &#123;len(hits)&#125;&quot;, flush=True)<br>    for h in hits:<br>        print(&quot;   x=%d y=%d z=%d variant=%d&quot; % h)<br>    with open(os.path.join(OUT, &#x27;pattern_hits.json&#x27;), &#x27;w&#x27;) as f:<br>        json.dump(hits, f)<br><br>if __name__ == &#x27;__main__&#x27;:<br>    main()<br></code></pre></td></tr></table></figure>
+
+<p>运行即可得到结果，发现只有一个（如果有很多就尽可能再扩大检索特征）</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790230368095-003f51ac-dae3-48a6-94db-be625b4547ca.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们直接tp过去看看</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">/tp @p 636 -45 473<br></code></pre></td></tr></table></figure>
+
+<p>就能看见是下边这个几乎一模一样的地方</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790229744707-c58e882f-26a3-4593-bfd9-6c3b4706b545.png" srcset="/img/loading.gif" lazyload></p>
+<p>站到箱子在的地方</p>
+<p>即可得到本题flag是meow{628,-48,479}</p>
+<h3 id="画画家Final"><a href="#画画家Final" class="headerlink" title="画画家Final"></a>画画家Final</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1790229601673-423c2b75-57a6-4af0-8d3b-7139270b780d.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>本题考察windows的mspaint进程取证。</strong></p>
+<ol>
+<li>使用volatility进行内存取证</li>
+</ol>
+<p>附件为.dmp，这是windows内存转储文件。结合题目提示这是完整的系统物理内存转储，因此可以使用volatility进行取证。</p>
+<p>同时我们注意到，附件名字为Win7SP1x64，可以知道系统是win7 64位版本，也就可以指定profile&#x3D;Win7SP1x64</p>
+<p>题目中描述画画家在电脑中作画，但是电脑出现故障，画作没来得及保存就丢失了。</p>
+<p>我们可以先使用<code>pslist</code>插件查看内存中的系统进程：</p>
+<p><code>python2 vol.py -f /home/kali/Desktop/Win7SP1x64.dmp --profile=Win7SP1x64 pslist</code></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175022-d8a922a1-fb3d-4acc-b2f9-4030a8372329.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以发现mspaint进程，<code>mspaint.exe</code> 指的是微软的画图程序</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175167-00ece5ad-55ed-4cf6-acc1-ff239be520a2.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以判断，画画家正是使用该软件进行画图的,因此我们要做的是从该进程恢复图像。</p>
+<p>mspaint.exe的PID为1192，使用<code>memdump</code>插件对进程进行提取：</p>
+<p><code>python2 vol.py -f /home/kali/Desktop/Win7SP1x64.dmp --profile=Win7SP1x64 memdump -p 1192 --dump-dir=./</code></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175101-b3b799e7-173b-49ce-ba69-e043097a9885.png" srcset="/img/loading.gif" lazyload></p>
+<p>得到1192.dmp，这就是画图程序在内存中的原始图像数据</p>
+<p>接下来要加载原始图像数据，需要使用工具GIMP:</p>
+<p>更改文件后缀名为.data，使用gimp打开（选择文件类型为图像数据data）:</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175004-b3cfdf55-299b-4aa0-b06d-39f38aade8aa.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175143-82747285-1331-494c-993a-4187a9ccf023.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后我们需要调整位移和宽高，以显示出原始的图像.</p>
+<p>题目中告诉我们宽高是704*63</p>
+<p>此时手动调整位移，直至显示出flag：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175713-e3126fe6-d5d8-48da-8d3e-4b847b17df6e.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175963-9734b472-cd94-4232-9c67-e5e8d70b6991.png" srcset="/img/loading.gif" lazyload></p>
+<p>打开图片：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535175896-6d344c67-5154-4866-98dd-b26f07120aca.png" srcset="/img/loading.gif" lazyload></p>
+<p>竖直反转后得到flag:</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535176152-2932fd78-c5b6-4e91-b2cb-3186be05c95a.png" srcset="/img/loading.gif" lazyload></p>
+<p>flag{YOu_ar3_g0od_@_Mspaint_F0rensics}</p>
+<ol start="2">
+<li>使用lovelymem内存取证工具进行取证</li>
+</ol>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535176269-a0809ea7-dcbc-4ff5-90a4-d24004a2aa1c.png" srcset="/img/loading.gif" lazyload></p>
+<p>在进程分析中找到mspaint进程</p>
+<p>点击可视化进程内存，同样调整宽高和偏移，得到flag:</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535176414-d1484110-d7d4-4245-9e31-82b287944fe0.png" srcset="/img/loading.gif" lazyload></p>
+<p>或使用GDI位图恢复功能，自动恢复出图像：</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2026MeowCTF/1791535176546-736dca5d-8877-4e6a-b0a4-c95b5ead8f93.png" srcset="/img/loading.gif" lazyload></p>
+<p>flag{YOu_ar3_g0od_@_Mspaint_F0rensics}</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/CTF/" class="category-chain-item">CTF</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Misc/" class="print-no-link">#Misc</a>
+      
+        <a href="/tags/CTF/" class="print-no-link">#CTF</a>
+      
+        <a href="/tags/%E6%96%B0%E7%94%9F%E8%B5%9B/" class="print-no-link">#新生赛</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>2026MeowCTF</div>
+      <div>https://mei-you-qian.github.io/2026/10/09/2026MeowCTF/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Meiyouqian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年10月9日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2066/06/17/%E5%85%B3%E4%BA%8E/" title="关于">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">关于</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/09/17/2026%E6%B9%BE%E5%8C%BA%E6%9D%AF%E5%86%B3%E8%B5%9B%EF%BC%88AI%E4%B8%93%E9%A1%B9%E8%B5%9B%E9%81%93%E9%9D%99%E6%80%81%E9%A2%98wp%EF%BC%89/" title="2026湾区杯决赛（AI专项赛道静态题wp）">
+                        <span class="hidden-mobile">2026湾区杯决赛（AI专项赛道静态题wp）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="twikoo"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#comments', function() {
+      Fluid.utils.createScript('https://lib.baomitu.com/twikoo/1.6.8/twikoo.all.min.js', function() {
+        var options = Object.assign(
+          {"envId":"cloud1-9g1zftrh46f4164f","region":"ap-shanghai","path":"window.location.pathname"},
+          {
+            el: '#twikoo',
+            path: 'window.location.pathname',
+            onCommentLoaded: function() {
+              Fluid.utils.listenDOMLoaded(function() {
+                var imgSelector = '#twikoo .tk-content img:not(.tk-owo-emotion)';
+                Fluid.plugins.imageCaption(imgSelector);
+                Fluid.plugins.fancyBox(imgSelector);
+              });
+            }
+          }
+        )
+        twikoo.init(options)
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  
+<script src="/js/scrollAnimation.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --></body>
+</html>
